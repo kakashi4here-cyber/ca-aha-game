@@ -944,6 +944,24 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
 .nmid{flex:1;min-width:0}.nmid b{display:block;font-size:14.5px}.nmid small{color:var(--mute);font-size:12px}
 .nrow .olink{width:auto!important;flex:none;margin:0;border:0;cursor:pointer;font-size:13.5px;white-space:nowrap}.nrow .nmid{flex:1 1 0}
 .nsm{width:auto!important;padding:6px 12px!important;font-size:12.5px;margin:0!important}
+/* focus time */
+.dfc{background:linear-gradient(135deg,#3b1a78 0%,#5b2ba8 55%,#7d4fd6 100%);color:#fff;border-radius:20px;padding:22px 24px;margin:0 0 22px;box-shadow:0 10px 30px rgba(91,43,168,.28);position:relative;overflow:hidden}
+.dfc::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,138,.28),transparent 70%);pointer-events:none}
+.dfh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.dfk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#e6dbfa}
+.dfl{width:9px;height:9px;border-radius:50%;background:#7ee08a;box-shadow:0 0 0 0 rgba(126,224,138,.6);animation:dfp 1.6s infinite}
+@keyframes dfp{70%{box-shadow:0 0 0 8px rgba(126,224,138,0)}100%{box-shadow:0 0 0 0 rgba(126,224,138,0)}}
+.dfn{font-size:clamp(34px,8vw,54px);font-weight:800;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#ffe08a,#ffb938,#ffe08a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.dfs{font-size:13.5px;color:#e6dbfa}
+.dfb{width:auto;margin:0;padding:9px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer}
+.dfb:hover{background:rgba(255,255,255,.24)}
+.dfbar{height:9px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:16px 0 10px;position:relative;z-index:1}
+.dfbar i{display:block;height:100%;background:linear-gradient(90deg,#f5e6a8,#fff);border-radius:99px;transition:width .6s}
+.dfm{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:#f1eafc;position:relative;z-index:1}
+.dfm b{color:#fff}
+.dfx{margin:12px 0 0;font-size:12.5px;color:#d9ccf3;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.dfn,.dfl{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1005,12 +1023,12 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
  </section>
  
 <section class="sec sxp"><div class="rv"><div class="xpglow"></div>
-  <div class="lab">New · Gyan XP</div><h2>Study. Earn <span class="xpgold">Gyan XP</span>. Level up.</h2>
-  <p>Gyan XP is your learning currency. Every case study, test and streak adds to your wallet, so the habit of learning finally feels rewarding.</p>
-  <div class="xpstage"><span class="fl f1">⚡ +10 XP</span><span class="fl f2">🔥 7-day streak</span><span class="fl f3">⭐ +15 XP</span>
-   <div class="xpcard"><div class="xph"><div><div class="xpk">YOUR LEARNING WALLET</div><div class="xpnum"><b data-to="2450">0</b> <span>XP</span></div><div class="xps">Keep learning. Keep earning.</div></div><div class="xptrophy">🏆</div></div>
-   <div class="xpt">How students earn XP</div><div class="xprow"><span>Complete Daily Case Study</span><b>+20</b></div><div class="xprow"><span>Complete a topic test</span><b>+10</b></div><div class="xprow"><span>Score 80%+ in a test</span><b>+15</b></div><div class="xprow"><span>Complete a PYQ paper</span><b>+50</b></div><div class="xprow"><span>Complete a weekly target</span><b>+100</b></div><div class="xprow"><span>Maintain a 7-day streak</span><b>+75</b></div><p class="xpnote">Illustrative XP values, not final rules.</p></div></div>
-  <button class="go" style="width:auto" onclick="showAuth()">Start earning XP</button></div></section>
+  <div class="lab">New · Focus Time</div><h2>Show up. Stay <span class="xpgold">Focused</span>. Level up.</h2>
+  <p>Your Gyan XP is now the hours you truly focus. Every minute ChartedGyan is open and in front of you counts, and your daily focus goal keeps your streak alive.</p>
+  <div class="xpstage"><span class="fl f1">⏱ +25 min</span><span class="fl f2">🔥 7-day streak</span><span class="fl f3">⭐ Goal reached</span>
+   <div class="xpcard"><div class="xph"><div><div class="xpk">YOUR FOCUS TIME</div><div class="xpnum"><b data-to="126">0</b> <span>hrs Focused</span></div><div class="xps">Keep learning. Keep focusing.</div></div><div class="xptrophy">🏆</div></div>
+   <div class="xpt">How focus time works</div><div class="xprow"><span>Screen open on ChartedGyan</span><b>Counts</b></div><div class="xprow"><span>Switch tab or leave the app</span><b>Pauses</b></div><div class="xprow"><span>Daily focus goal (you choose)</span><b>60 min</b></div><div class="xprow"><span>Hit your goal every day</span><b>🔥 Streak</b></div><p class="xpnote">Illustrative numbers. Your real focus time is tracked once you log in.</p></div></div>
+  <button class="go" style="width:auto" onclick="showAuth()">Start focusing</button></div></section>
    <section class="fx f2" id="hl"><div class="in"><div class="tx rv"><div class="lab">Practice</div><h2>Make every chapter <span class="hl">pakka</span></h2>
    <p>Chapter-wise tests for every subject of CA Foundation and Intermediate, with an instant explanation after each question. Add a Daily Case Study to turn theory into real situations.</p>
    <ul class="ticks"><li>Chapter tests, mocks and subject tests</li><li>One fresh case study every day</li><li>Animated answers for hard ideas</li></ul>
@@ -1019,7 +1037,7 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
     <div class="vq">Which account is credited when the owner puts cash into the business?</div>
     <div class="vo">A. Cash</div><div class="vo ok">B. Capital ✓</div><div class="vo">C. Sales</div>
     <div class="vex">Capital is owed back to the owner, so it is credited and Cash is debited.</div></div>
-    <div class="vcard vsm"><div class="vrow"><span class="vpill">TODAY</span><b>Ravi’s Stationery Shop</b></div><div class="vrow2"><span>📝 3 questions</span><span>⚡ +20 XP</span></div></div></div></div></section>
+    <div class="vcard vsm"><div class="vrow"><span class="vpill">TODAY</span><b>Ravi’s Stationery Shop</b></div><div class="vrow2"><span>📝 3 questions</span><span>⏱ Counts as focus time</span></div></div></div></div></section>
 <section class="fx f3"><div class="in rev"><div class="tx rv"><div class="lab">Concept</div><h2>Revise a subject in <span class="hl">one go</span></h2>
    <p>Flashcards that come back on exactly the right day, keywords you save with one tap while studying, and formulas and calculator tricks in one place.</p>
    <ul class="ticks"><li>Spaced flashcards on day 1, 3, 7, 14, 26 and 45</li><li>Select any word in a question and save it to your keyword list</li><li>Subject-wise formulas, Casio calculator tricks and ABC analysis</li></ul>
@@ -1061,7 +1079,7 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
   <details name="faq"><summary>Is ChartedGyan only for revision?</summary><div class="ans"><p>No. ChartedGyan is for every kind of CA student, whether you are a complete beginner or have just 1.5 days left before the exam. Beginners use it to build the habit of practice from day one, and last-minute students use it to revise everything quickly and fix weak spots.</p></div></details>
   <details name="faq"><summary>Why should I go through my syllabus again on ChartedGyan?</summary><div class="ans"><p>You do not have to read it again. Syllabus Completion simply lets you tick off chapters and units from the ICAI Study Material, so you can see what is done, what is left and where to practise next. It is your checklist, not a new course.</p></div></details>
   <details name="faq"><summary>Does ChartedGyan teach the subjects?</summary><div class="ans"><p>No, and it is not trying to. Your classes and ICAI Study Material teach. ChartedGyan makes you strong through the Practice section, where you test yourself until a topic is solid, and the Concept section, where you can revise a subject in one go with flashcards, keywords, formulas and calculator tricks.</p></div></details>
-  <details name="faq"><summary>What is Gyan XP?</summary><div class="ans"><p>Gyan XP is ChartedGyan’s learning currency. You earn XP for study habits that matter, such as finishing the Daily Case Study, completing topic tests, scoring 80% or more, attempting past papers, hitting weekly targets and keeping a 7-day streak.</p><p>Your XP collects in your learning wallet and counts towards the leaderboard. The values shown on the site are illustrative, and the final earning rules will be announced soon.</p></div></details>
+  <details name="faq"><summary>What is Gyan XP (Focus Time)?</summary><div class="ans"><p>Gyan XP is now your focus time: the hours and minutes you actually spend on ChartedGyan with the screen open and in front of you. Switching browser tabs, switching windows or leaving the app on your phone pauses the clock.</p><p>Your focus time shows on your dashboard and counts towards the leaderboard. You also choose a daily focus goal (1 hour by default), and every day you reach it adds one to your streak. Numbers shown on the site are illustrative until the leaderboard goes live.</p></div></details>
  </div></section>
 <section class="contact"><div class="rv"><div class="lab">Contact us</div><h2>We’d love to hear from you</h2><p>Questions, feedback or ideas? Reach us on any of these.</p>
   <div class="cts"><button onclick="contactGo('wa')"><svg class="ico" style="color:#1faa59" viewBox="0 0 24 24"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4z"/><path d="M9 9.5c.4 2.2 2.8 4.6 5.5 5.5l1.5-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/></svg><b>WhatsApp</b></button>
@@ -1084,10 +1102,10 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
 
 <div id="app" hidden>
  <div id="strk" hidden></div>
- <div id="tgtm" hidden><div class="ibox tbox" role="dialog" aria-modal="true" aria-labelledby="tgh"><div class="twarn"><span>⚠️</span><div><h3 id="tgh">Changing your XP target 🎯 restarts your streak</h3><p>Your streak goes back to 0 as soon as you save, so choose a daily target you can hit every day.</p></div></div>
+ <div id="tgtm" hidden><div class="ibox tbox" role="dialog" aria-modal="true" aria-labelledby="tgh"><div class="twarn"><span>⚠️</span><div><h3 id="tgh">Changing your daily focus goal 🎯 restarts your streak</h3><p>Your streak goes back to 0 as soon as you save, so choose a daily focus goal you can hit every day.</p></div></div>
   <div class="tcur">Current target: <b id="tgc"></b></div>
   <div class="tchips" id="tgch"></div>
-  <label class="tlab" for="tgi">Or enter your own (minimum 100 XP)</label><input id="tgi" class="inp" oninput="tgSel()" type="number" inputmode="numeric" min="100" step="10">
+  <label class="tlab" for="tgi">Or enter your own, in minutes (minimum 10, maximum 960)</label><input id="tgi" class="inp" oninput="tgSel()" type="number" inputmode="numeric" min="10" max="960" step="5">
   <div id="tgm" class="tmsg"></div>
   <div class="tbtn"><button class="ghost" onclick="closeTarget()">Keep current</button><button class="go" onclick="saveTarget()">Restart with new target</button></div></div></div>
 <div id="nup" hidden><div class="ibox cmpb" role="dialog" aria-modal="true" aria-labelledby="nuh"><div class="cmph"><h3 id="nuh">Upload your notes</h3><button class="nx" onclick="closeNoteUp()" aria-label="Close">✕</button></div>
@@ -1101,10 +1119,10 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
  <div id="rpm" hidden><div class="ibox cmpb"><div class="cmph"><h3>Repost</h3><button class="nx" onclick="closeRepost()" aria-label="Close">✕</button></div><div class="rpo static"><b id="rpt"></b></div>
   <textarea id="rpn" class="inp" maxlength="1000" placeholder="Add your thoughts (optional)"></textarea><div class="cmpf"><small></small><div><button class="ghost" onclick="closeRepost()">Cancel</button><button class="go" onclick="doRepost()">Repost</button></div></div></div></div>
  <div id="lgm" hidden><div class="ibox lgb" role="dialog" aria-modal="true" aria-labelledby="lgt"><div class="lgi">👋</div><h3 id="lgt">Log out of ChartedGyan?</h3><p>Your progress is saved. You will need to sign in with Google again next time.</p><div class="lgbt"><button class="ghost" onclick="closeLogout()">Stay logged in</button><button class="go" onclick="logout()">Yes, log out</button></div></div></div>
- <div id="intro" hidden><div class="ibox" role="dialog" aria-modal="true" aria-labelledby="it"><div class="ihd"><span>🔥</span><div><h3 id="it">How streaks &amp; XP work</h3><p>A 30-second guide to staying consistent.</p></div></div>
-  <div class="irow"><i>⚡</i><div><b>Earn Gyan XP</b><p>Case study +20, topic test +10, paper +50, and +15 bonus for scoring 80% or more.</p></div></div>
-  <div class="irow"><i>🎯</i><div><b>Hit your daily target</b><p>Your target starts at 100 XP. Change it anytime from the streak calendar in the top bar.</p></div></div>
-  <div class="irow"><i>🔥</i><div><b>Build your streak</b><p>Each day you reach the target adds one to your streak. Changing the target restarts it from 0, and darker calendar days mean more XP.</p></div></div>
+ <div id="intro" hidden><div class="ibox" role="dialog" aria-modal="true" aria-labelledby="it"><div class="ihd"><span>🔥</span><div><h3 id="it">How focus &amp; streaks work</h3><p>A 30-second guide to staying consistent.</p></div></div>
+  <div class="irow"><i>⏱</i><div><b>Your Gyan XP is Focus Time</b><p>Every minute ChartedGyan is open and in front of you counts. Switching tabs, windows or leaving the app pauses the clock.</p></div></div>
+  <div class="irow"><i>🎯</i><div><b>Hit your daily goal</b><p>Your daily focus goal starts at 1 hour. Change it anytime from the streak calendar in the top bar.</p></div></div>
+  <div class="irow"><i>🔥</i><div><b>Build your streak</b><p>Each day you reach your goal adds one to your streak. Changing the goal restarts it from 0, and darker calendar days mean more focus.</p></div></div>
   <button class="go" onclick="closeIntro()">Got it, let’s start</button></div></div>
  <div id="rpq" hidden><div class="ibox cmpb" role="dialog" aria-modal="true" aria-labelledby="rpqt"><div class="cmph"><h3 id="rpqt">Report this question</h3><button class="nx" onclick="closeReport()" aria-label="Close">✕</button></div>
   <div class="rpo static"><b id="rpqq"></b></div>
@@ -1495,7 +1513,7 @@ const PQS={
   {q:"Which formula gives the current ratio?",o:["Current assets ÷ Current liabilities","Current liabilities ÷ Current assets","Current assets − Current liabilities"],a:0,why:"Current ratio = Current assets ÷ Current liabilities."},
   {q:"Break-even point in units = ?",o:["Fixed cost ÷ Contribution per unit","Variable cost ÷ Selling price","Contribution ÷ Sales"],a:0,why:"At break-even, total contribution equals fixed cost, so units = Fixed cost ÷ Contribution per unit."}]};
 const RES=[["📘","Chapter-wise notes","Notes"],["📄","Formula sheet","PDF"],["▶️","Revision video playlist","Video"],["✅","Exam-day checklist","Checklist"]];
-const BOARD=[["Student A",1860],["Student B",1720],["Student C",1595],["Student D",1410],["Student E",1280]];
+const BOARD=[["Student A",186],["Student B",172],["Student C",159.5],["Student D",141],["Student E",128]];
 
 // ----- helpers -----
 const A=k=>String.fromCharCode(65+k);
@@ -1587,8 +1605,9 @@ function renderSide(){
   $("tnav").innerHTML=TABS.slice(0,5).map(t=>`<button class="${t[0]===mact?"on":""}" onclick="show('${t[0]}')"><i>${t[2]}</i><span class="lg">${t[1]}</span><span class="sm">${t[3]}</span></button>`).join("");
 }
 
-const BIRD=[["📝","Practise","Sharpen skills topic by topic","practice"],["📜","Exam papers","Attempt with a real timer","papers"],["💡","Concepts & games","Revise ideas, fast","concept"],["📈","Progress & support","Know exactly where you stand","prog"],["💬","Community","Ask, answer, discuss","commz"],["🔔","Updates & reminders","Stay in the loop","updates"]];
+const BIRD=[["📝","Practise","Sharpen skills topic by topic","practice"],["📜","Exam papers","Attempt with a real timer","papers"],["💡","Concepts & games","Revise ideas, fast","concept"],["📈","Progress & support","Know exactly where you stand","prog"],["💬","Community","Ask, answer, discuss","commz"],["🔔","Updates & reminders","Stay in the loop","updates"],["⏱","Focus time","Your hours, goal and streak","focus"]];
 SIDEKIDS.commz=[["💬","Community feed","community"]];
+SIDEKIDS.focus=[["⏱","Today’s focus","home"],["🏆","Leaderboard","board"],["🔥","Streak calendar","__streak"]];
 SIDEKIDS.updates=[["📰","News","news"],["🆕","New updates","newupd"],["💬","Response","resp"]];
 SIDEKIDS.prog=[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"]];
 function openBird(e){
@@ -1596,13 +1615,13 @@ function openBird(e){
   const lg=document.querySelector(".logo img").src,lv=PROFILE?levelText():(D.level==="Foundation"?"CA Foundation":"CA Intermediate");
   $("bird").innerHTML=`<div class="bbox"><button class="bx" onclick="closeBird()" aria-label="Close">✕</button>
   <div class="bh"><img src="${lg}" alt=""><div><div class="bt">Charted<b>Gyan</b></div><div class="bs">Your CA journey from above · ${esc(lv)}</div></div></div>
-  <div class="bst"><span>🔥 <b>${streakN()}</b> day streak</span><span>⚡ <b>${xpTotal()}</b> Gyan XP</span><span>🎯 <b>${xpTarget()}</b> XP daily target</span></div>
+  <div class="bst"><span>🔥 <b>${streakN()}</b> day streak</span><span>⏱ <b>${fmtH(xpTotal())}</b> hrs Focused</span><span>🎯 <b>${fmtTarget(xpTarget())}</b> daily focus goal</span></div>
   <div class="bgr">${BIRD.map(z=>`<div class="bz"><div class="bzh"><span>${z[0]}</span><div><b>${z[1]}</b><small>${z[2]}</small></div></div>${SIDEKIDS[z[3]].map(k=>`<button class="bi" onclick="birdGo('${k[2]}')"><span>${k[0]||"•"}</span>${k[1]}<i>›</i></button>`).join("")}</div>`).join("")}</div>
-  <div class="bf"><button class="bl" onclick="closeBird();showIntro()">How XP &amp; streaks work</button><button class="bl" onclick="birdGo('home')">Back to dashboard</button></div></div>`;
+  <div class="bf"><button class="bl" onclick="closeBird();showIntro()">How focus &amp; streaks work</button><button class="bl" onclick="birdGo('home')">Back to dashboard</button></div></div>`;
   $("bird").hidden=false;
 }
 function closeBird(){$("bird").hidden=true}
-function birdGo(v){closeBird();show(v)}
+function birdGo(v){closeBird();if(v==="__streak"){setTimeout(()=>openStreak(),0);return}show(v)}
 document.addEventListener("click",e=>{const b=$("bird");if(b&&!b.hidden&&e.target===b)closeBird()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeBird();closeTarget();const i=$("intro");if(i&&!i.hidden)i.hidden=true}});
 function toggleSb(){const c=!document.body.classList.contains("sbc");document.body.classList.toggle("sbc",c);ls.set("cg-sbc",c)}
@@ -1628,21 +1647,42 @@ function refresh(top){
 const MOTTOS=["Be relentless","Stay hungry","Keep going","Show up daily","Earn it","One more rep","Own the day","No shortcuts","Stay consistent","Make it count","Think big","Never settle"];
 const MOTTO=MOTTOS[Math.floor(Math.random()*MOTTOS.length)];
 const lk=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const xpKey=()=>"cg-xplog-"+(USER?USER.id:"preview");
+const fKey=uid=>"cg-focuslog-"+uid;
+const ftgKey=uid=>"cg-ftgt-"+uid;
+const xpKey=()=>fKey(USER?USER.id:"preview");
 const xpLog=()=>ls.get(xpKey(),{});
 const xpOn=k=>xpLog()[k]||0;
 const xpToday=()=>xpOn(lk());
 const xpTotal=()=>Object.values(xpLog()).reduce((a,b)=>a+b,0);
+const pad2=n=>String(n).padStart(2,"0");
+function fmtDur(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);if(h>0)return m?h+"h "+pad2(m)+"m":h+"h";return m+"m"}
+function fmtClock(s){s=Math.max(0,Math.floor(s));return pad2(Math.floor(s/3600))+":"+pad2(Math.floor(s%3600/60))+":"+pad2(s%60)}
+const fmtH=s=>Math.round(Math.max(0,s)/360)/10;
+function fmtTarget(s){if(s%3600===0){const h=s/3600;return h+(h===1?" hr":" hrs")}if(s<3600)return Math.round(s/60)+" min";return fmtDur(s)}
+function focusMsg(t,g){return t>=g?"Goal reached 🎉 Your streak is safe today.":fmtDur(Math.ceil((g-t)/60)*60)+" to go for today’s streak"}
 function streakN(){const st=ls.get(stKey(),""),d=new Date();if(!metOn(lk(d)))d.setDate(d.getDate()-1);let n=0;while(metOn(lk(d))&&(!st||lk(d)>=st)){n++;d.setDate(d.getDate()-1)}return n}
-function awardXp(){
-  if(LOCK||!R||R.old)return;
-  const aw=ls.get("cg-xpawd",{}),id=lk()+"|"+R.id;if(aw[id])return;
-  const x=(R.id.startsWith("case:")?20:R.mode==="paper"?50:10)+(R.qs.length&&R.score/R.qs.length>=.8?15:0);
-  aw[id]=1;ls.set("cg-xpawd",aw);{const T=ls.get(tgtKey(),{});T[lk()]=xpTarget();ls.set(tgtKey(),T)}
-  const L=xpLog();L[lk()]=(L[lk()]||0)+x;ls.set(xpKey(),L);
-  toast("+"+x+" XP earned");renderSide();
+function awardXp(){}
+let FC={last:Date.now(),acc:0};
+function focusOk(){return !!(USER&&PROFILE&&!LOCK&&!app.hidden&&document.visibilityState==="visible"&&document.hasFocus())}
+function focusFlush(uid,sec){const k=fKey(uid),L=ls.get(k,{}),d=lk(),before=L[d]||0;L[d]=before+sec;ls.set(k,L);const T=ls.get(ftgKey(uid),{});if(!T[d]){T[d]=xpTarget();ls.set(ftgKey(uid),T)}return [before,L[d],T[d]]}
+function paintFocus(){
+  const t=xpToday(),g=xpTarget(),p=Math.min(100,Math.round(t*100/g));
+  document.querySelectorAll("[data-fc]").forEach(e=>{const k=e.dataset.fc;
+    if(k==="clock")e.textContent=fmtClock(t);else if(k==="todayd")e.textContent=fmtDur(t);else if(k==="tgt")e.textContent=fmtTarget(g);
+    else if(k==="hxp")e.textContent=fmtH(xpTotal());else if(k==="streak")e.textContent=streakN();else if(k==="bar")e.style.width=p+"%";
+    else if(k==="pct")e.textContent=p+"%";else if(k==="left")e.textContent=focusMsg(t,g)});
 }
-const tgtKey=()=>"cg-xptgt-"+(USER?USER.id:"preview");
+function focusTick(){
+  const now=Date.now(),dt=Math.min(3000,Math.max(0,now-FC.last));FC.last=now;
+  if(!focusOk())return;
+  FC.acc+=dt/1000;if(FC.acc<1)return;
+  const sec=Math.floor(FC.acc);FC.acc-=sec;
+  const r=focusFlush(USER.id,sec);
+  if(r[0]<r[2]&&r[1]>=r[2]){toast("🎉 Daily focus goal reached!");renderSide()}
+  paintFocus();
+}
+setInterval(focusTick,1000);
+const tgtKey=()=>ftgKey(USER?USER.id:"preview");
 const stKey=()=>"cg-streakstart-"+(USER?USER.id:"preview");
 const tgtOn=k=>ls.get(tgtKey(),{})[k]||xpTarget();
 const metOn=k=>{const x=xpOn(k);return x>0&&x>=tgtOn(k)};
@@ -1655,29 +1695,31 @@ function openStreak(e){
 }
 function stepMonth(d){SM.m+=d;if(SM.m<0){SM.m=11;SM.y--}if(SM.m>11){SM.m=0;SM.y++}paintStreak()}
 function openTarget(){
-  $("strk").hidden=true;$("tgc").textContent=xpTarget()+" XP";
-  $("tgch").innerHTML=[100,150,200,300,500].map(v=>`<button class="${v===xpTarget()?"on":""}" onclick="$('tgi').value=${v};tgSel()">${v}</button>`).join("");
-  $("tgi").value=xpTarget();$("tgm").textContent="";$("tgtm").hidden=false;
+  $("strk").hidden=true;$("tgc").textContent=fmtTarget(xpTarget());const cur=Math.round(xpTarget()/60);
+  $("tgch").innerHTML=[[15,"15 min"],[30,"30 min"],[45,"45 min"],[60,"1 hr"],[90,"1.5 hrs"],[120,"2 hrs"]].map(v=>`<button data-v="${v[0]}" class="${v[0]===cur?"on":""}" onclick="$('tgi').value=${v[0]};tgSel()">${v[1]}</button>`).join("");
+  $("tgi").value=cur;$("tgm").textContent="";$("tgtm").hidden=false;
 }
-function tgSel(){const v=parseInt($("tgi").value,10);document.querySelectorAll("#tgch button").forEach(b=>b.classList.toggle("on",parseInt(b.textContent,10)===v))}
+function tgSel(){const v=parseInt($("tgi").value,10);document.querySelectorAll("#tgch button").forEach(b=>b.classList.toggle("on",parseInt(b.dataset.v,10)===v))}
 function closeTarget(){$("tgtm").hidden=true}
 function saveTarget(){
   const v=parseInt($("tgi").value,10),m=$("tgm");
-  if(!isFinite(v)||v<XPMIN){m.textContent="Please enter at least "+XPMIN+" XP.";return}
-  if(v===xpTarget()){closeTarget();return}
-  setXpTarget(v-xpTarget());ls.set(stKey(),lk());const T=ls.get(tgtKey(),{});T[lk()]=xpTarget();ls.set(tgtKey(),T);
-  closeTarget();renderSide();refresh();toast("Target set to "+xpTarget()+" XP. Streak restarted.");
+  if(!isFinite(v)||v<XPMIN/60){m.textContent="Please enter at least "+(XPMIN/60)+" minutes.";return}
+  if(v>960){m.textContent="Please enter 960 minutes (16 hours) or less.";return}
+  const sec=v*60;
+  if(sec===xpTarget()){closeTarget();return}
+  setXpTarget(sec-xpTarget());ls.set(stKey(),lk());const T=ls.get(tgtKey(),{});T[lk()]=xpTarget();ls.set(tgtKey(),T);
+  closeTarget();renderSide();refresh();toast("Daily focus goal set to "+fmtTarget(xpTarget())+". Streak restarted.");
 }
 function paintStreak(){
   const first=new Date(SM.y,SM.m,1).getDay(),days=new Date(SM.y,SM.m+1,0).getDate(),tk=lk();
   let cells="";for(let i=0;i<first;i++)cells+=`<i></i>`;
-  for(let d=1;d<=days;d++){const k=SM.y+"-"+String(SM.m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),x=xpOn(k),met=metOn(k);cells+=`<div class="cd ${met?"l"+xpLvl(x,tgtOn(k)):x>0?"part":"l0"} ${k===tk?"td":""}" title="${x} XP${met?" · target met":""}">${d}</div>`}
-  $("strk").innerHTML=`<div class="sk1"><b>🔥 ${streakN()} day streak</b><span>${xpToday()} / ${xpTarget()} XP today</span></div>
+  for(let d=1;d<=days;d++){const k=SM.y+"-"+String(SM.m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),x=xpOn(k),met=metOn(k);cells+=`<div class="cd ${met?"l"+xpLvl(x,tgtOn(k)):x>0?"part":"l0"} ${k===tk?"td":""}" title="${fmtDur(x)} focused${met?" · goal met":""}">${d}</div>`}
+  $("strk").innerHTML=`<div class="sk1"><b>🔥 ${streakN()} day streak</b><span>${fmtDur(xpToday())} / ${fmtTarget(xpTarget())} today</span></div>
   <div class="sk2"><button onclick="stepMonth(-1)" aria-label="Previous month">‹</button><b>${new Date(SM.y,SM.m,1).toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b><button onclick="stepMonth(1)" aria-label="Next month">›</button></div>
   <div class="cg">${["S","M","T","W","T","F","S"].map(x=>`<em>${x}</em>`).join("")}${cells}</div>
-  <div class="lg2"><span>Target met</span><i class="cd l1"></i><i class="cd l2"></i><i class="cd l3"></i><i class="cd l4"></i><i class="cd l5"></i><span>More XP</span></div>
-  <div class="tgt"><div><b>Daily XP target</b><small>${xpTarget()} XP per day</small></div><button class="tgb" onclick="openTarget()">🎯 Change</button></div>
-  <p class="tnote">A day counts when you reach your target.</p>`;
+  <div class="lg2"><span>Goal met</span><i class="cd l1"></i><i class="cd l2"></i><i class="cd l3"></i><i class="cd l4"></i><i class="cd l5"></i><span>More focus</span></div>
+  <div class="tgt"><div><b>Daily focus goal</b><small>${fmtTarget(xpTarget())} per day</small></div><button class="tgb" onclick="openTarget()">🎯 Change</button></div>
+  <p class="tnote">A day counts when your focus time reaches your goal.</p>`;
 }
 $("strk").addEventListener("click",e=>e.stopPropagation());
 document.addEventListener("click",e=>{const m=$("strk");if(m&&!m.hidden)m.hidden=true});
@@ -1692,16 +1734,16 @@ function fitHero(){
 try{const hs=document.querySelector(".hero .scene");if(hs){new ResizeObserver(fitHero).observe(hs);addEventListener("resize",fitHero);fitHero()}}catch(e){}
 
 // ----- home -----
-const XPMIN=100;
-const xpTarget=()=>{const v=parseInt(ls.get("cg-xptarget",XPMIN),10);return isFinite(v)&&v>=XPMIN?v:XPMIN};
-function setXpTarget(d){const v=Math.max(XPMIN,xpTarget()+d);ls.set("cg-xptarget",v);try{if(sb&&USER)sb.from("profiles").update({xp_target:v}).eq("id",USER.id).then(()=>{},()=>{})}catch(e){}refresh()}
-const XPR=[["Complete Daily Case Study","+20"],["Complete a topic test","+10"],["Score 80%+ in a test","+15"],["Complete a PYQ paper","+50"],["Complete a weekly target","+100"],["Maintain a 7-day streak","+75"]];
+const XPMIN=600,FDEF=3600;
+const xpTarget=()=>{const v=parseInt(ls.get("cg-focustarget",FDEF),10);return isFinite(v)&&v>=XPMIN?v:FDEF};
+function setXpTarget(d){const v=Math.max(XPMIN,xpTarget()+d);ls.set("cg-focustarget",v);refresh()}
+const XPR=[["Screen open on ChartedGyan","Counts"],["Switch tab or leave the app","Pauses"],["Daily focus goal (you choose)","60 min"],["Hit your goal every day","🔥 Streak"]];
 function xpWallet(){
-  return `<div class="xpcard"><div class="xph"><div><div class="xpk">YOUR LEARNING WALLET</div><div class="xpnum">${xpTotal()} <span>XP</span></div><div class="xps">Keep learning. Keep earning.</div></div><button class="xptr lbb" onclick="show('board')" aria-label="Open leaderboard" title="Leaderboard">🏆<small>Leaderboard</small></button></div>
-  <div class="xpt">How you earn Gyan XP</div>${XPR.map(r=>`<div class="xprow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}<div class="xpcm"><span>🌍 <b>12,480 XP</b> earned by the ChartedGyan community ${SAMPLE}</span><a href="#" onclick="show('board');return false">View leaderboard ↗</a></div></div>`;
+  return `<div class="xpcard"><div class="xph"><div><div class="xpk">YOUR FOCUS TIME</div><div class="xpnum">${fmtH(xpTotal())} <span>hrs Focused</span></div><div class="xps">Keep learning. Keep focusing.</div></div><button class="xptr lbb" onclick="show('board')" aria-label="Open leaderboard" title="Leaderboard">🏆<small>Leaderboard</small></button></div>
+  <div class="xpt">How focus time works</div>${XPR.map(r=>`<div class="xprow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}<div class="xpcm"><span>🌍 <b>1,248 hrs</b> focused by the ChartedGyan community ${SAMPLE}</span><a href="#" onclick="show('board');return false">View leaderboard ↗</a></div></div>`;
 }
 
-const COMMUNITY_XP=12480;   // sample number, replace with the real total later
+const COMMUNITY_HRS=1248;   // sample number, replace with the real total later
 const CONTACT={wa:"",ig:"",mail:""};   // put your WhatsApp link, Instagram link and email here
 function contactGo(k){const v=CONTACT[k];if(!v){toast("This link will be added soon");return}if(k==="mail")location.href="mailto:"+v;else window.open(v,"_blank","noopener")}
 function weekReport(){
@@ -1709,7 +1751,7 @@ function weekReport(){
   for(let i=0;i<7;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow+i);days.push({k:lk(x),n:"MTWTFSS"[i],f:i>dow})}
   const xp=days.map(x=>x.f?0:xpOn(x.k)),mx=Math.max(1,xpTarget(),...xp),tot=xp.reduce((a,b)=>a+b,0),met=days.filter(x=>!x.f&&metOn(x.k)).length;
   return `${sh("WEEKLY REPORT")}<div class="card wkc"><div class="wkb">${days.map((x,i)=>`<div class="wkd ${x.k===lk()?"now":""}"><div class="wkt"><i style="height:${Math.round(xp[i]*100/mx)}%"></i></div><small>${x.n}</small></div>`).join("")}</div>
-  <div class="wks"><div><b>${tot}</b><small>XP this week</small></div><div><b>${met}/7</b><small>days target met</small></div><div><b>${streakN()}</b><small>day streak</small></div></div></div>`;
+  <div class="wks"><div><b>${fmtDur(tot)}</b><small>focused this week</small></div><div><b>${met}/7</b><small>days goal met</small></div><div><b>${streakN()}</b><small>day streak</small></div></div></div>`;
 }
 const I3={"flash": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9b7bf0\"/><stop offset=\"1\" stop-color=\"#4a2394\"/></linearGradient><linearGradient id=\"fb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe08a\"/><stop offset=\"1\" stop-color=\"#f08c14\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"58\" rx=\"21\" ry=\"3.8\" fill=\"#2a1a55\" opacity=\".16\"/><rect x=\"12\" y=\"9\" width=\"30\" height=\"42\" rx=\"6\" transform=\"rotate(-11 27 30)\" fill=\"url(#fb)\"/><rect x=\"20\" y=\"11\" width=\"31\" height=\"42\" rx=\"6\" transform=\"rotate(8 35 32)\" fill=\"url(#fa)\"/><rect x=\"20.5\" y=\"11.5\" width=\"30\" height=\"41\" rx=\"5.5\" transform=\"rotate(8 35 32)\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".4\"/><path d=\"M29 26h15M29 33h15M29 40h9\" stroke=\"#fff\" stroke-width=\"3.2\" stroke-linecap=\"round\" transform=\"rotate(8 35 32)\"/><path d=\"M24 14q12-4 25 3\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "kw": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ka\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0a8\"/><stop offset=\"1\" stop-color=\"#e89a10\"/></linearGradient><linearGradient id=\"kb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#ffd75e\"/><stop offset=\"1\" stop-color=\"#b9740a\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"58\" rx=\"21\" ry=\"3.8\" fill=\"#2a1a55\" opacity=\".16\"/><g transform=\"rotate(-38 32 32)\"><rect x=\"30\" y=\"28\" width=\"30\" height=\"9\" rx=\"4\" fill=\"url(#kb)\"/><rect x=\"48\" y=\"36\" width=\"5\" height=\"8\" rx=\"1.5\" fill=\"url(#kb)\"/><rect x=\"55\" y=\"36\" width=\"5\" height=\"6\" rx=\"1.5\" fill=\"url(#kb)\"/><circle cx=\"20\" cy=\"32\" r=\"15\" fill=\"url(#ka)\"/><circle cx=\"20\" cy=\"32\" r=\"6.5\" fill=\"#fff8e0\"/><circle cx=\"20\" cy=\"32\" r=\"6.5\" fill=\"none\" stroke=\"#c98a10\" stroke-opacity=\".55\" stroke-width=\"1.5\"/><path d=\"M9 26q4-9 14-9\" stroke=\"#fff\" stroke-opacity=\".75\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></g></svg>", "res": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ba\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#9b7bf0\"/><stop offset=\"1\" stop-color=\"#4a2394\"/></linearGradient><linearGradient id=\"bb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#5fd0c4\"/><stop offset=\"1\" stop-color=\"#1b8f86\"/></linearGradient><linearGradient id=\"bc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#ffb36b\"/><stop offset=\"1\" stop-color=\"#e05a2b\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"58\" rx=\"21\" ry=\"3.8\" fill=\"#2a1a55\" opacity=\".16\"/><rect x=\"8\" y=\"40\" width=\"48\" height=\"13\" rx=\"3\" fill=\"url(#bc)\"/><rect x=\"12\" y=\"43\" width=\"42\" height=\"2.5\" rx=\"1\" fill=\"#fff\" opacity=\".7\"/><rect x=\"11\" y=\"26\" width=\"44\" height=\"13\" rx=\"3\" fill=\"url(#bb)\"/><rect x=\"15\" y=\"29\" width=\"38\" height=\"2.5\" rx=\"1\" fill=\"#fff\" opacity=\".7\"/><rect x=\"8\" y=\"12\" width=\"46\" height=\"13\" rx=\"3\" fill=\"url(#ba)\" transform=\"rotate(-4 31 18)\"/><rect x=\"12\" y=\"15\" width=\"40\" height=\"2.5\" rx=\"1\" fill=\"#fff\" opacity=\".7\" transform=\"rotate(-4 31 18)\"/></svg>", "upd": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ua\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe27a\"/><stop offset=\"1\" stop-color=\"#e08a0c\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"58\" rx=\"21\" ry=\"3.8\" fill=\"#2a1a55\" opacity=\".16\"/><path d=\"M32 8c-9 0-15 7-15 16v9l-5 8h40l-5-8v-9c0-9-6-16-15-16z\" fill=\"url(#ua)\"/><path d=\"M22 20q3-8 10-8\" stroke=\"#fff\" stroke-opacity=\".7\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M26 46a6 6 0 0012 0z\" fill=\"#b9740a\"/><circle cx=\"32\" cy=\"7.500\" r=\"3.200\" fill=\"#f0a21a\"/><circle cx=\"47\" cy=\"13\" r=\"6.500\" fill=\"#ff4d4d\"/><circle cx=\"45\" cy=\"11\" r=\"2\" fill=\"#fff\" opacity=\".6\"/></svg>", "doubt": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"da\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a98bf5\"/><stop offset=\"1\" stop-color=\"#4a2394\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"58\" rx=\"21\" ry=\"3.8\" fill=\"#2a1a55\" opacity=\".16\"/><path d=\"M12 12h40a6 6 0 016 6v21a6 6 0 01-6 6H34l-12 10V45h-10a6 6 0 01-6-6V18a6 6 0 016-6z\" transform=\"translate(-2 -2)\" fill=\"url(#da)\"/><path d=\"M12 16q3-3 10-3h20\" stroke=\"#fff\" stroke-opacity=\".5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"30\" y=\"40\" text-anchor=\"middle\" font-family=\"Inter,Arial,sans-serif\" font-weight=\"800\" font-size=\"28\" fill=\"#fff\">?</text></svg>", "act": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"aa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7fe0d4\"/><stop offset=\"1\" stop-color=\"#1b8f86\"/></linearGradient><linearGradient id=\"ab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b39bf7\"/><stop offset=\"1\" stop-color=\"#5b2ba8\"/></linearGradient><linearGradient id=\"ac\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffc27a\"/><stop offset=\"1\" stop-color=\"#e0561f\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"58\" rx=\"21\" ry=\"3.8\" fill=\"#2a1a55\" opacity=\".16\"/><rect x=\"8\" y=\"34\" width=\"12\" height=\"20\" rx=\"3\" fill=\"url(#aa)\"/><rect x=\"26\" y=\"24\" width=\"12\" height=\"30\" rx=\"3\" fill=\"url(#ab)\"/><rect x=\"44\" y=\"12\" width=\"12\" height=\"42\" rx=\"3\" fill=\"url(#ac)\"/><rect x=\"9\" y=\"35\" width=\"3\" height=\"16\" rx=\"1.500\" fill=\"#fff\" opacity=\".45\"/><rect x=\"27\" y=\"25\" width=\"3\" height=\"26\" rx=\"1.500\" fill=\"#fff\" opacity=\".45\"/><rect x=\"45\" y=\"13\" width=\"3\" height=\"38\" rx=\"1.500\" fill=\"#fff\" opacity=\".45\"/><path d=\"M9 28l16-10 12 5 18-15\" stroke=\"#ffd04d\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "trophy": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"ta\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0a0\"/><stop offset=\"1\" stop-color=\"#e69a0c\"/></linearGradient><linearGradient id=\"tb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d99a2b\"/><stop offset=\"1\" stop-color=\"#8a520a\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"58\" rx=\"21\" ry=\"3.8\" fill=\"#2a1a55\" opacity=\".16\"/><path d=\"M17 14H8c0 11 4 17 11 19\" fill=\"none\" stroke=\"url(#ta)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M47 14h9c0 11-4 17-11 19\" fill=\"none\" stroke=\"url(#ta)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M16 8h32v14c0 11-7 18-16 18S16 33 16 22z\" fill=\"url(#ta)\"/><path d=\"M22 12v10c0 7 3 12 8 14\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"28\" y=\"38\" width=\"8\" height=\"10\" fill=\"url(#tb)\"/><rect x=\"20\" y=\"47\" width=\"24\" height=\"8\" rx=\"3\" fill=\"url(#tb)\"/><path d=\"M32 15l2.500 5 5.500.8-4 3.900 1 5.500-5-2.700-5 2.700 1-5.500-4-3.900 5.500-.8z\" fill=\"#fff\" opacity=\".85\"/></svg>"};
 const kfTile=(ic,lb,v)=>`<button class="kfi" onclick="show('${v}')"><span>${ic}</span><b>${lb}</b></button>`;
@@ -1719,14 +1761,22 @@ const IC_ML='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 
 const ic24=p=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const helpStrip=()=>`<div class="hlp"><div class="hlq"><span>Having an issue?</span></div>
   <div class="hli"><span class="hlt">Contact us:</span><button class="pvkeep" style="color:#1faa59" onclick="contactGo('wa')" aria-label="WhatsApp" title="WhatsApp">${ic24(IC_WA)}</button><button class="pvkeep" style="color:#d6336c" onclick="contactGo('ig')" aria-label="Instagram" title="Instagram">${ic24(IC_IG)}</button><button class="pvkeep" style="color:#5b2ba8" onclick="contactGo('mail')" aria-label="Email" title="Email">${ic24(IC_ML)}</button></div></div>`;
+function dailyFocus(){
+  const t=xpToday(),g=xpTarget(),p=Math.min(100,Math.round(t*100/g));
+  return `<div class="dfc"><div class="dfh"><div><div class="dfk"><i class="dfl"></i>DAILY FOCUS TIME</div><div class="dfn" data-fc="clock">${fmtClock(t)}</div><div class="dfs" data-fc="left">${focusMsg(t,g)}</div></div><button class="dfb" onclick="openTarget()">🎯 Change goal</button></div>
+  <div class="dfbar"><i data-fc="bar" style="width:${p}%"></i></div>
+  <div class="dfm"><span>Goal: <b data-fc="tgt">${fmtTarget(g)}</b></span><span>🔥 <b data-fc="streak">${streakN()}</b> day streak</span><span data-fc="pct">${p}%</span></div>
+  <p class="dfx">Only the time this screen is open and in front of you counts. Switching tabs or leaving the app pauses the clock.</p></div>`;
+}
 function vHome(){
   const c=dl().cases[dayIdx()%dl().cases.length];
   const warn=DBWARN?`<div class="card warn"><b>Your profile is saved on this device only.</b><p style="margin:8px 0 0">It could not be saved to the database${DBERR?` (${esc(DBERR)})`:""}. Please run <b>profiles_v2.sql</b> in the Supabase SQL Editor, then open the site again.</p></div>`:"";
   const tp=Math.min(100,Math.round(xpToday()*100/xpTarget()));
   return `${warn}<div class="dtop"><div class="hx hx2"><div class="hxl"><div class="hxv">${esc(levelText())}</div><h1>Welcome, ${esc(displayName())}.</h1><div class="hxm">✨ ${MOTTO}</div>
-  <div class="hxp"><div class="hxr"><span>Today’s progress</span><b>${xpToday()} / ${xpTarget()} XP</b></div><div class="hxb"><i style="width:${tp}%"></i></div></div></div>
-  <div class="hxbox"><button class="hxst" onclick="openStreak(event)"><span>🔥</span><b>${streakN()}</b><small>day streak</small></button><div class="hxst"><span>⚡</span><b>${xpTotal()}</b><small>Gyan XP</small></div></div></div>
-  <div class="wpost"><div class="wpt">${I3.trophy}</div><div class="wpk">CHARTEDGYAN COMMUNITY</div><div class="wpn">${COMMUNITY_XP.toLocaleString("en-IN")} <span>XP</span></div><div class="wps">earned by the community</div><div class="wpm">${SAMPLE}</div><a href="#" onclick="show('board');return false">View leaderboard ↗</a></div></div>
+  <div class="hxp"><div class="hxr"><span>Today’s focus</span><b><span data-fc="todayd">${fmtDur(xpToday())}</span> / <span data-fc="tgt">${fmtTarget(xpTarget())}</span></b></div><div class="hxb"><i data-fc="bar" style="width:${tp}%"></i></div></div></div>
+  <div class="hxbox"><button class="hxst" onclick="openStreak(event)"><span>🔥</span><b data-fc="streak">${streakN()}</b><small>day streak</small></button><div class="hxst"><span>⏱</span><b data-fc="hxp">${fmtH(xpTotal())}</b><small>hrs Focused</small></div></div></div>
+  <div class="wpost"><div class="wpt">${I3.trophy}</div><div class="wpk">CHARTEDGYAN COMMUNITY</div><div class="wpn">${COMMUNITY_HRS.toLocaleString("en-IN")} <span>hrs</span></div><div class="wps">focused by the community</div><div class="wpm">${SAMPLE}</div><a href="#" onclick="show('board');return false">View leaderboard ↗</a></div></div>
+  ${dailyFocus()}
   <div class="d64"><div>${caseCard(c)}</div><div>${weekReport()}</div></div>
   <div class="gapb"></div>
   ${sh("KEY FEATURES")}<div class="kf">${kfTile(I3.flash,"Flashcards","flash")}${kfTile(I3.kw,"Keyword List","kw")}${kfTile(I3.res,"Free Resources","res")}${kfTile(I3.upd,"Updates &amp; reminders","updates")}${kfTile(I3.doubt,"Doubts","doubts")}${kfTile(I3.act,"Activity","activity")}</div>
@@ -1770,7 +1820,7 @@ function vCases(){
   return `${BK()}<h1 class="dh">Daily Case Studies</h1><p class="lead">One real-life situation every day. ${SAMPLE} Earlier days are sample cases for now.</p>
   <div class="cfeat"><div class="cfh"><span class="ctag">TODAY</span><span class="cdt">${wd(0)}, ${caseDay(0).toLocaleDateString("en-IN",{day:"numeric",month:"long"})}</span>${done?`<span class="cdn">✓ Completed</span>`:""}</div>
    ${tchips(caseTopics(t))}<h2>${esc(t.title)}</h2><p class="cst">${esc(clip(t.story,170))}</p>
-   <div class="cmeta"><span>📝 ${t.qs.length} questions</span><span>⏱ about ${Math.max(2,Math.round(t.qs.length*1.5))} min</span><span>⚡ +20 XP</span></div>
+   <div class="cmeta"><span>📝 ${t.qs.length} questions</span><span>⏱ about ${Math.max(2,Math.round(t.qs.length*1.5))} min</span><span>⏱ Counts as focus time</span></div>
    <button class="go" onclick="openCase('${t.id}')">${done?"Review today’s case":"Start today’s case"} →</button></div>
   ${sh("YESTERDAY")}${row(1)}${sh("EARLIER THIS WEEK")}${[2,3,4,5,6].map(row).join("")}`;
 }
@@ -1999,6 +2049,7 @@ async function noteViewer(id){
     if(!sb){msg("Notes are not available right now.");return}
     const s=await sb.auth.getSession();const u=s.data&&s.data.session&&s.data.session.user;
     if(!u){msg(`Please log in to read notes.<br><br><a href="${location.pathname}">Go to ChartedGyan</a>`);return}
+    try{const fu=u.id;let fl=Date.now(),fa=0;setInterval(()=>{const n=Date.now(),dt=Math.min(3000,Math.max(0,n-fl));fl=n;if(document.visibilityState!=="visible"||!document.hasFocus())return;fa+=dt/1000;if(fa<1)return;const q=Math.floor(fa);fa-=q;const k="cg-focuslog-"+fu,L=ls.get(k,{}),d=lk();L[d]=(L[d]||0)+q;ls.set(k,L);const tk="cg-ftgt-"+fu,T=ls.get(tk,{});if(!T[d]){T[d]=xpTarget();ls.set(tk,T)}},1000)}catch(e){}
     const r=await sb.from("notes").select("title,file_path,subject,chapter").eq("id",id).single();
     if(r.error||!r.data){msg("This note is not available.");return}
     const su=await sb.storage.from("notes").createSignedUrl(r.data.file_path,300);
@@ -2358,16 +2409,17 @@ async function saveKotd(){
   refresh();
 }
 function vBoard(){
-  return `${BK()}<h1 class="dh">Leaderboard</h1><p class="lead">Community Gyan XP. ${SAMPLE} The real leaderboard starts once the XP rules are final.</p>`
-  +BOARD.map((b,i)=>`<div class="card"><div class="row3"><span><b>${i+1}.</b> ${b[0]}</span><b>${b[1].toLocaleString("en-IN")} XP</b></div></div>`).join("")
-  +`<div class="card you"><div class="row3"><span><b>You</b> · ${esc(displayName())}</span><b>0 XP</b></div></div>`;
+  return `${BK()}<h1 class="dh">Leaderboard</h1><p class="lead">Most hours focused. ${SAMPLE} The real leaderboard goes live soon.</p>`
+  +BOARD.map((b,i)=>`<div class="card"><div class="row3"><span><b>${i+1}.</b> ${b[0]}</span><b>${b[1].toLocaleString("en-IN")} hrs Focused</b></div></div>`).join("")
+  +`<div class="card you"><div class="row3"><span><b>You</b> · ${esc(displayName())}</span><b>${fmtH(xpTotal())} hrs Focused</b></div></div>`;
 }
 
 // ----- updates, reminders, notifications -----
 const UPDATES=[
+ {id:"u6",ic:"⏱",t:"Gyan XP is now Focus Time",d:"Your Gyan XP is now the hours you stay focused. Only time with ChartedGyan open on your screen counts, and your daily focus goal (1 hour by default) keeps your streak going.",dt:"1 Dec 2026"},
  {id:"u5",ic:"💬",t:"Community",d:"Ask doubts, answer other students, upvote and repost. You can also share any practice question as a thread.",dt:"27 Nov 2026"},
  {id:"u4",ic:"🧭",t:"Left sidebar on laptop",d:"Jump between Practice, Concept, Papers and Analysis without leaving your page.",dt:"25 Nov 2026"},
- {id:"u3",ic:"🔥",t:"Streak calendar and XP target",d:"Tap the flame in the top bar to see your month and set a daily XP target.",dt:"25 Nov 2026"},
+ {id:"u3",ic:"🔥",t:"Streak calendar and focus goal",d:"Tap the flame in the top bar to see your month and set a daily focus goal.",dt:"25 Nov 2026"},
  {id:"u2",ic:"📝",t:"Cleaner Topic Tests",d:"Pick a subject tab, then practise any topic from a simple list.",dt:"25 Nov 2026"},
  {id:"u1",ic:"✅",t:"Syllabus tracker with units",d:"Tick units chapter by chapter and watch your completion grow.",dt:"25 Nov 2026"}];
 const seenN=()=>ls.get("cg-notif-seen",{});
