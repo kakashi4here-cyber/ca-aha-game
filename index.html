@@ -1895,7 +1895,7 @@ async function loadNotes(force){
     const r=await sb.from("notes").select("id,subject,chapter,title,kind,uploader,score,user_id,created_at").eq("level",D.level).order("score",{ascending:false}).limit(400);
     if(r.error)throw r.error;NT.rows=r.data||[];NT.my={};
     if(USER){const v=await sb.from("note_votes").select("note_id,v");(v.data||[]).forEach(x=>NT.my[x.note_id]=x.v)}
-  }catch(e){NT.rows=[];NT.err=true}
+  }catch(e){NT.rows=[];NT.err=true;NT.msg=(e&&(e.message||e.code))||"no connection"}
   NT.loading=false;NT.loaded=D.level;if(D.view==="notes")refresh();
 }
 function noteRow(n){
@@ -1915,7 +1915,7 @@ function vNotes(){
   const sel=`<select class="inp nsel" onchange="D.nch=+this.value;refresh()" aria-label="Chapter"><option value="-1">All chapters</option>${chs.map((c,i)=>`<option value="${i}" ${i===D.nch?"selected":""}>${esc(c)}</option>`).join("")}</select>`;
   const body=NT.loading&&NT.loaded!==D.level?`<div class="card"><p style="margin:0">Loading notes…</p></div>`:
    `<div class="nsec"><h2>ChartedGyan notes</h2><small>${ch?esc(ch):"All chapters of "+esc(n)}</small></div>
-    <div class="tlist">${off.length?off.map(noteRow).join(""):`<div class="trow"><div class="tn"><small>${NT.err?"Notes could not load right now. Please try again later.":"Our notes for this chapter are on the way."}</small></div></div>`}</div>
+    <div class="tlist">${off.length?off.map(noteRow).join(""):`<div class="trow"><div class="tn"><small>${NT.err?`Notes could not load (${esc(NT.msg||"")}). <button class="olink pvkeep" style="margin:6px 0 0" onclick="loadNotes(true)">Try again</button>`:"Our notes for this chapter are on the way."}</small></div></div>`}</div>
     <div class="nsec"><div><h2>Notes community</h2><small>Notes shared by students. The more upvotes, the higher it goes.</small></div><button class="go nup pvkeep" onclick="openNoteUp()">⬆ Upload your notes</button></div>
     <div class="tlist">${com.length?com.map(noteRow).join(""):`<div class="trow"><div class="tn"><small>No community notes here yet. Be the first to share yours.</small></div></div>`}</div>`;
   return `${BK()}<h1 class="dh">Hi, @${esc(meName())} 👋</h1><p class="lead">You don’t need a teacher to make you understand. Our notes are enough, and our notes community is the best place to learn from.</p>
