@@ -693,23 +693,6 @@ button.lbb:hover{filter:brightness(.97)}
 .cmpf>div{display:flex;gap:8px}.cmpf button{width:auto;margin:0;padding:9px 20px;border-radius:9px;text-align:center}
 @media(max-width:600px){.cpost{padding:10px}.cvote{width:30px}.clv{margin-left:0}}
 
-/* ---- study rooms + landing mocks ---- */
-.rfeat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.rfeat span{font-size:12.5px;font-weight:600;color:#4b2c8f;background:#f1ecfb;border:1px solid #e1d6f6;border-radius:99px;padding:5px 12px}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:14px}
-.rcard{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
-.rcard:hover{border-color:#cdbdf2;box-shadow:0 4px 14px rgba(91,43,168,.08)}
-.rem{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#ece6fb,#f6f1ff);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}.rem.big{width:60px;height:60px;font-size:30px;margin-bottom:8px}
-.rbody{flex:1;min-width:0}.rbody b{display:block;font-size:14.5px}.rbody small{color:var(--mute);font-size:12px;line-height:1.35;display:block}
-.rcard .go.sm{width:auto;margin:0;padding:7px 14px;border-radius:9px;font-size:13px}
-.rrules ul,.rtips{margin:6px 0 0;padding-left:18px;color:#4b4470;font-size:13.5px;line-height:1.7}.rtips{list-style:none;padding:0}
-.rpre{max-width:520px}.rpre>button.go{width:auto;padding:10px 26px;border-radius:9px;margin-top:6px}
-.rhd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.rhd b{font-size:16px;display:block}.rhd small{color:var(--mute);font-size:12.5px}
-.rha{display:flex;gap:8px;align-items:center}.rha .go,.rha .ghost{width:auto;margin:0;padding:8px 16px;border-radius:9px;font-size:13px;text-decoration:none;text-align:center}
-.jcall{height:calc(100vh - 210px);min-height:460px;background:#1c1530;border-radius:14px;overflow:hidden;position:relative}
-.jload{color:#e6dbfa;text-align:center;padding:60px 20px}.jload p{color:#bfb3dc;margin:6px 0 14px}
-@media(max-width:899px){.jcall{height:70vh}}
 .s6c{background:#e0f0f3}.s7c{background:#f1e9fc}
 .cmock{display:flex;gap:12px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 6px 20px rgba(60,30,120,.15);margin-top:18px;text-align:left}
 .cmv{display:flex;flex-direction:column;align-items:center;gap:2px;color:#7d4fd6;font-size:12px}.cmv b{color:#2a1a55;font-size:14px}.cmv i{font-style:normal}
@@ -952,6 +935,15 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
 .cts button{width:auto;margin:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e1d9f2;border-radius:14px;padding:14px 24px;box-shadow:0 4px 14px rgba(60,30,120,.08);transition:transform .15s}
 .cts button:hover{transform:translateY(-2px)}
 .cts .ico{width:24px;height:24px}.cts b{color:#2a1a55;font-size:15px}
+#nup{position:fixed;inset:0;background:rgba(30,20,60,.5);z-index:92;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}#nup[hidden]{display:none!important}
+.nfil{margin:0 0 16px}.nsel{max-width:100%;width:100%;font-size:14px;background:#fff}
+.nsec{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:22px 0 10px}.nsec h2{margin:0;font-size:18px}.nsec small{color:var(--mute);font-size:12.5px}
+.nup{width:auto!important;margin:0!important;padding:9px 16px!important;border-radius:10px!important;font-size:13.5px}
+.nrow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #efeaf9}.nrow:first-child{border-top:0}
+.nvt{display:flex;flex-direction:column;align-items:center;gap:0;min-width:34px}.nvt b{font-size:14px}.nvt button{background:none;border:0;cursor:pointer;color:#9a8fb8;font-size:13px;line-height:1.2;padding:2px 6px;border-radius:6px}.nvt button:hover{background:#f1ebfd}.nvt button.on{color:#5b2ba8}.nvt button.on.dn{color:#d6336c}
+.nmid{flex:1;min-width:0}.nmid b{display:block;font-size:14.5px}.nmid small{color:var(--mute);font-size:12px}
+.nrow .olink{width:auto!important;flex:none;margin:0;border:0;cursor:pointer;font-size:13.5px;white-space:nowrap}.nrow .nmid{flex:1 1 0}
+.nsm{width:auto!important;padding:6px 12px!important;font-size:12.5px;margin:0!important}
 </style>
 </head>
 <body>
@@ -1098,6 +1090,10 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
   <label class="tlab" for="tgi">Or enter your own (minimum 100 XP)</label><input id="tgi" class="inp" oninput="tgSel()" type="number" inputmode="numeric" min="100" step="10">
   <div id="tgm" class="tmsg"></div>
   <div class="tbtn"><button class="ghost" onclick="closeTarget()">Keep current</button><button class="go" onclick="saveTarget()">Restart with new target</button></div></div></div>
+<div id="nup" hidden><div class="ibox cmpb" role="dialog" aria-modal="true" aria-labelledby="nuh"><div class="cmph"><h3 id="nuh">Upload your notes</h3><button class="nx" onclick="closeNoteUp()" aria-label="Close">✕</button></div>
+  <input id="nutt" class="inp" maxlength="120" placeholder="Title, e.g. Overheads quick revision"><select id="nusub" class="inp" onchange="noteUpCh()"></select><select id="nuch" class="inp"></select>
+  <input id="nufile" class="inp" type="file" accept="application/pdf,.pdf">
+  <div class="cmpf"><small id="num">PDF only, up to 10 MB.</small><div><button class="ghost" onclick="closeNoteUp()">Cancel</button><button class="go" id="nugo" onclick="submitNote()">Upload</button></div></div></div></div>
  <div id="cmp" hidden><div class="ibox cmpb" role="dialog" aria-modal="true" aria-labelledby="cmpht"><div class="cmph"><h3 id="cmpht">Create a post</h3><button class="nx" onclick="closeComposer()" aria-label="Close">✕</button></div>
   <div class="cflp" id="cmpfl"></div><input id="cmpt" class="inp" maxlength="140" placeholder="Title: be specific so others can help"><div id="cmpq"></div>
   <textarea id="cmpb" class="inp" maxlength="2000" placeholder="Add details. What have you tried so far?"></textarea>
@@ -1399,6 +1395,7 @@ async function logout(){closeLogout();
   view("landing");try{history.replaceState({cg:1,pre:"landing"},"")}catch(e){}
 }
 async function initAuth(){
+  {const nv=new URLSearchParams(location.search).get("nv");if(nv){noteViewer(nv);return}}
   try{
     if(sb){
       let ses=null,err=false;
@@ -1509,11 +1506,11 @@ const dl=()=>DATA[D.level];
 const SAMPLE=`<span class="badge">SAMPLE</span>`;
 const tile=(ic,lb,v)=>`<button class="tile" onclick="show('${v}')"><span class="ic">${ic}</span><span>${lb}</span></button>`;
 const sh=t=>`<div class="sh">${t}</div>`;
-const TABS=[["home","Dashboard","🏠","Home"],["practice","Practice","📝","Practice"],["concept","Concept","💡","Concept"],["papers","PYQs/RTP/MTP","📜","Papers"],["analysis","Analysis","📊","Analysis"],["activity","Activity","📈","Activity"],["doubts","Doubts","🙋","Doubts"],["res","Free Resources","📚","Resources"],["community","Community","💬","Community"],["rooms","Study Rooms","🎥","Rooms"],["updates","Updates & reminders","🔔","Updates"]];
-const GRP={home:"home",doubts:"doubts",res:"res",practice:"practice",topics:"practice",ldr:"practice",notes:"concept",mocks:"practice",subjt:"practice",cases:"practice",abc:"concept",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",concept:"concept",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",papers:"papers",pyq:"papers",mtp:"papers",rtp:"papers",analysis:"analysis",activity:"activity",swot:"analysis",board:"home",updates:"updates",news:"updates",newupd:"updates",resp:"updates",notif:"notif",community:"community",thread:"community",rooms:"rooms",room:"rooms"};
-const PARENT={topics:"practice",ldr:"practice",notes:"concept",mocks:"practice",subjt:"practice",abc:"concept",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",cases:"practice",pyq:"papers",mtp:"papers",rtp:"papers",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",swot:"analysis",news:"updates",newupd:"updates",resp:"updates",thread:"community",room:"rooms"};
-const PNAME={rooms:"Study Rooms",community:"Community",updates:"Updates & reminders",practice:"Practice",papers:"PYQs/RTP/MTP",concept:"Concept",analysis:"Analysis",home:"Dashboard"};
-const MOBP={activity:"analysis",doubts:"analysis",res:"analysis",updates:"analysis",community:"analysis",rooms:"analysis"};
+const TABS=[["home","Dashboard","🏠","Home"],["practice","Practice","📝","Practice"],["concept","Concept","💡","Concept"],["papers","PYQs/RTP/MTP","📜","Papers"],["analysis","Analysis","📊","Analysis"],["activity","Activity","📈","Activity"],["doubts","Doubts","🙋","Doubts"],["res","Free Resources","📚","Resources"],["community","Community","💬","Community"],["updates","Updates & reminders","🔔","Updates"]];
+const GRP={home:"home",doubts:"doubts",res:"res",practice:"practice",topics:"practice",ldr:"practice",notes:"concept",mocks:"practice",subjt:"practice",cases:"practice",abc:"concept",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",concept:"concept",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",papers:"papers",pyq:"papers",mtp:"papers",rtp:"papers",analysis:"analysis",activity:"activity",swot:"analysis",board:"home",updates:"updates",news:"updates",newupd:"updates",resp:"updates",notif:"notif",community:"community",thread:"community"};
+const PARENT={topics:"practice",ldr:"practice",notes:"concept",mocks:"practice",subjt:"practice",abc:"concept",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",cases:"practice",pyq:"papers",mtp:"papers",rtp:"papers",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",swot:"analysis",news:"updates",newupd:"updates",resp:"updates",thread:"community"};
+const PNAME={community:"Community",updates:"Updates & reminders",practice:"Practice",papers:"PYQs/RTP/MTP",concept:"Concept",analysis:"Analysis",home:"Dashboard"};
+const MOBP={activity:"analysis",doubts:"analysis",res:"analysis",updates:"analysis",community:"analysis"};
 const BK=()=>{const p=PARENT[D.view]||(innerWidth<900&&MOBP[D.view])||"home";return `<button class="back" onclick="show('${p}')">← ${PNAME[p]}</button>`};
 const activeTab=()=>GRP[D.view==="run"&&R?R.back:D.view]||"home";
 function nameOf(id){
@@ -1532,7 +1529,6 @@ const IC={
  papers:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/>',
  analysis:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
  community:'<path d="M20 15a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2z"/>',
- rooms:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
  up:'<path d="M12 4l8 9h-5v7H9v-7H4z"/>',
  down:'<path d="M12 20l-8-9h5V4h6v7h5z"/>',
  cmt:'<path d="M20 15a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2z"/>',
@@ -1543,12 +1539,12 @@ const IC={
  fwd:'<path d="M9 5l7 7-7 7"/>'
 };
 const svg=(n,cls)=>`<svg class="ico ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const SBMAIN=[["home","Dashboard","🏠"],["practice","Practice","📝"],["concept","Concept","💡"],["papers","PYQs/RTP/MTP","📜"],["analysis","Analysis","📈"],["community","Community","💬"],["rooms","Study Rooms","🎥"]];
+const SBMAIN=[["home","Dashboard","🏠"],["practice","Practice","📝"],["concept","Concept","💡"],["papers","PYQs/RTP/MTP","📜"],["analysis","Analysis","📈"],["community","Community","💬"]];
 const SIDEKIDS={practice:[["📝","Chapter Tests","topics"],["🧩","LDR Questions","ldr"],["🎯","Mocks","mocks"],["📚","Subject Tests","subjt"],["📅","Daily Case Studies","cases"]],
  concept:[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"],["🅰️","ABC Analysis","abc"]],
  papers:[["📝","Attempt","pattempt"],["🔎","Explore","pexplore"],["📊","Weightage","pweight"],["📄","PDF","ppdf"]],
  analysis:[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"]]};
-const SBFIND=[["Dashboard","home"],["Chapter Tests","topics"],["Mocks","mocks"],["Subject Tests","subjt"],["Daily Case Studies","cases"],["Formulas","fm"],["Handwritten Notes","notes"],["LDR Questions","ldr"],["Calci Tricks","calci"],["ABC Analysis","abc"],["Flashcards","flash"],["Keyword List","kw"],["Attempt papers","pattempt"],["Explore papers","pexplore"],["Weightage","pweight"],["PDF papers","ppdf"],["Syllabus Completion","syllabus"],["SWOT Analysis","swot"],["Activity","activity"],["Doubts","doubts"],["Free Resources","res"],["Community","community"],["Study Rooms","rooms"],["Updates & reminders","updates"],["Notifications","notif"],["Leaderboard","board"]];
+const SBFIND=[["Dashboard","home"],["Chapter Tests","topics"],["Mocks","mocks"],["Subject Tests","subjt"],["Daily Case Studies","cases"],["Formulas","fm"],["Handwritten Notes","notes"],["LDR Questions","ldr"],["Calci Tricks","calci"],["ABC Analysis","abc"],["Flashcards","flash"],["Keyword List","kw"],["Attempt papers","pattempt"],["Explore papers","pexplore"],["Weightage","pweight"],["PDF papers","ppdf"],["Syllabus Completion","syllabus"],["SWOT Analysis","swot"],["Activity","activity"],["Doubts","doubts"],["Free Resources","res"],["Community","community"],["Updates & reminders","updates"],["Notifications","notif"],["Leaderboard","board"]];
 const sbSec=v=>{const a=GRP[v==="run"&&R?R.back:v]||"home";return SIDEKIDS[a]&&["practice","concept","papers","analysis"].includes(a)?a:null};
 function sbClick(k){
   const kids=SIDEKIDS[k];
@@ -1587,12 +1583,11 @@ function renderSide(){
      +`<div class="sbl" id="sbl">${sbListHTML(act)}</div>`
      +`<div class="sbf">${PROFILE?`<button class="sbu" onclick="toggleProfile(event,1)" aria-label="View profile"><span class="av">${esc(initial())}</span><div class="sbx"><b>@${esc(PROFILE.username||"")}</b><small>${esc(PROFILE.plan||"Basic")} plan</small></div></button>`:`<button class="ni" onclick="showAuth()"><em>Login</em></button>`}</div>`;
   }catch(e){}
-  const mact=({activity:"analysis",doubts:"analysis",res:"analysis",updates:"analysis",notif:"analysis",news:"analysis",newupd:"analysis",resp:"analysis",community:"analysis",thread:"analysis",rooms:"analysis",room:"analysis"})[act]||act;
+  const mact=({activity:"analysis",doubts:"analysis",res:"analysis",updates:"analysis",notif:"analysis",news:"analysis",newupd:"analysis",resp:"analysis",community:"analysis",thread:"analysis" })[act]||act;
   $("tnav").innerHTML=TABS.slice(0,5).map(t=>`<button class="${t[0]===mact?"on":""}" onclick="show('${t[0]}')"><i>${t[2]}</i><span class="lg">${t[1]}</span><span class="sm">${t[3]}</span></button>`).join("");
 }
 
-const BIRD=[["📝","Practise","Sharpen skills topic by topic","practice"],["📜","Exam papers","Attempt with a real timer","papers"],["💡","Concepts & games","Revise ideas, fast","concept"],["📈","Progress & support","Know exactly where you stand","prog"],["💬","Community","Ask, answer, discuss","commz"],["🎥","Study Rooms","Study together on video","roomz"],["🔔","Updates & reminders","Stay in the loop","updates"]];
-SIDEKIDS.roomz=[["🎥","All study rooms","rooms"]];
+const BIRD=[["📝","Practise","Sharpen skills topic by topic","practice"],["📜","Exam papers","Attempt with a real timer","papers"],["💡","Concepts & games","Revise ideas, fast","concept"],["📈","Progress & support","Know exactly where you stand","prog"],["💬","Community","Ask, answer, discuss","commz"],["🔔","Updates & reminders","Stay in the loop","updates"]];
 SIDEKIDS.commz=[["💬","Community feed","community"]];
 SIDEKIDS.updates=[["📰","News","news"],["🆕","New updates","newupd"],["💬","Response","resp"]];
 SIDEKIDS.prog=[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"]];
@@ -1616,15 +1611,12 @@ document.body.appendChild($("pmenu"));
 function toggleNav(f){D.navOpen=typeof f==="boolean"?f:!D.navOpen;side.classList.toggle("open",D.navOpen);scrim.classList.toggle("on",D.navOpen)}
 function show(v,x,nopush){
   pbRun();
-  if(ROOM.joined&&v!=="room"){if(!confirm("Leave the study room?"))return;try{ROOM.api&&ROOM.api.dispose()}catch(e){}ROOM.api=null;ROOM.joined=false}
-  clearInterval(tick);D.view=v;D.sbm=sbSec(v);if(x)Object.assign(D,x);$("pmenu").hidden=true;$("strk").hidden=true;
+    clearInterval(tick);D.view=v;D.sbm=sbSec(v);if(x)Object.assign(D,x);$("pmenu").hidden=true;$("strk").hidden=true;
   if(!nopush){try{history.pushState({cg:1,app:1,v:v},"")}catch(e){}}
   if(v!=="run")ls.set("cg-view-"+(USER?USER.id:"preview"),v);
   renderSide();refresh(true);
 }
-var ROOM={joined:false,api:null,sub:null,i:0};
 function refresh(top){
-  if(ROOM.joined&&D.view==="room")return;
   timers.forEach(clearTimeout);timers=[];
   dmain.classList.toggle("wide",D.view==="home");
   dmain.innerHTML=(LOCK?pvBanner():"")+V[D.view]();
@@ -1785,7 +1777,7 @@ function vCases(){
 const hub=(t,l,a)=>`<h1 class="dh">${t}</h1><p class="lead">${l}</p><div class="grid">${a.map(x=>tile(x[0],x[1],x[2])).join("")}</div>`;
 const vConcept=()=>hub("Concept","Revise ideas in one go.",[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"],["🅰️","ABC Analysis","abc"]]);
 const vPapersHub=()=>hub("PYQs / RTP / MTP","Attempt, explore and download papers.",[["📝","Attempt","pattempt"],["🔎","Explore","pexplore"],["📊","Weightage","pweight"],["📄","PDF","ppdf"]]);
-const vAnalysis=()=>hub("Analysis","See how you are doing and where to improve.",[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"],["💬","Community","community"],["🎥","Study Rooms","rooms"]]);
+const vAnalysis=()=>hub("Analysis","See how you are doing and where to improve.",[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"],["💬","Community","community"]])
 function openCase(id,old){const c=dl().cases.find(c=>c.id===id);startRun({id:"case:"+id,title:c.title,story:c.story,qs:c.qs,back:"cases",backLabel:"Daily Case Studies",old:!!old})}
 
 // ----- papers -----
@@ -1892,11 +1884,140 @@ function vPPdf(){
 }
 // ----- mocks & subject tests -----
 const vLdr=()=>`${BK()}<h1 class="dh">LDR Questions</h1><p class="lead">Logical and data reasoning sets to sharpen your speed and accuracy.</p>${emptyBox("🧩","LDR sets are being prepared","Practice sets for "+LABEL[D.level]+" will appear here soon.")}`;
-const NOTES={};   // NOTES[level][subject][chapterIndex]="https://...pdf" filled from the database later
+// ----- Notes: official + community, voting, secure viewer -----
+const NT={rows:[],my:{},loaded:"",loading:false,err:false};
+function nChs(){const n=subs()[Math.min(D.psub||0,subs().length-1)];return (SYLL[D.level][n]||[]).map(c=>c.ch)}
+async function loadNotes(force){
+  if(NT.loading||(!force&&NT.loaded===D.level))return;
+  NT.loading=true;NT.err=false;
+  try{
+    if(!sb)throw 0;
+    const r=await sb.from("notes").select("id,subject,chapter,title,kind,uploader,score,user_id,created_at").eq("level",D.level).order("score",{ascending:false}).limit(400);
+    if(r.error)throw r.error;NT.rows=r.data||[];NT.my={};
+    if(USER){const v=await sb.from("note_votes").select("note_id,v");(v.data||[]).forEach(x=>NT.my[x.note_id]=x.v)}
+  }catch(e){NT.rows=[];NT.err=true}
+  NT.loading=false;NT.loaded=D.level;if(D.view==="notes")refresh();
+}
+function noteRow(n){
+  const my=NT.my[n.id]||0,mine=USER&&n.user_id===USER.id;
+  return `<div class="nrow"><div class="nvt pvkeep"><button class="${my===1?"on":""}" onclick="voteNote('${n.id}',1)" aria-label="Upvote">▲</button><b>${n.score}</b><button class="${my===-1?"on dn":""}" onclick="voteNote('${n.id}',-1)" aria-label="Downvote">▼</button></div>
+  <div class="nmid"><b>${esc(n.title)}</b><small>${esc(n.chapter)}${n.kind==="community"?" · by @"+esc(n.uploader||"student"):""}</small></div>
+  ${mine?`<button class="ghost nsm pvkeep" onclick="delNote('${n.id}')">Delete</button>`:""}<button class="olink pvkeep" onclick="openNote('${n.id}')">Read ↗</button></div>`;
+}
 function vNotes(){
-  const sub=subs(),f=Math.min(D.psub||0,sub.length-1),n=sub[f],chs=(SYLL[D.level][n]||[]),M=((NOTES[D.level]||{})[n])||{};
-  return `${BK()}<h1 class="dh">Handwritten Notes</h1><p class="lead">Chapter-wise handwritten notes for quick revision.</p>${subChips()}
-  <div class="tlist"><div class="tlh">${esc(n)}</div>${chs.length?chs.map((c,i)=>`<div class="trow"><div class="tn"><b>${esc(c.ch)}</b></div>${M[i]?`<a class="olink" href="${M[i]}" target="_blank" rel="noopener noreferrer">PDF ↗</a>`:`<span class="badge">PDF soon</span>`}</div>`).join(""):`<div class="trow"><div class="tn"><small>Chapters coming soon.</small></div></div>`}</div>`;
+  const sub=subs(),f=Math.min(D.psub||0,sub.length-1),n=sub[f],chs=nChs();
+  if(D.nch==null||D.nch>=chs.length)D.nch=-1;
+  if(NT.loaded!==D.level&&!NT.loading)setTimeout(loadNotes,0);
+  const ch=D.nch>=0?chs[D.nch]:null;
+  const rows=NT.rows.filter(r=>r.subject===n&&(!ch||r.chapter===ch));
+  const off=rows.filter(r=>r.kind==="official"),com=rows.filter(r=>r.kind==="community");
+  const chips=`<div class="ptabs">${sub.map((x,i)=>`<button class="${i===f?"on":""}" onclick="D.psub=${i};D.nch=-1;refresh()">${esc(x)}</button>`).join("")}</div>`;
+  const sel=`<select class="inp nsel" onchange="D.nch=+this.value;refresh()" aria-label="Chapter"><option value="-1">All chapters</option>${chs.map((c,i)=>`<option value="${i}" ${i===D.nch?"selected":""}>${esc(c)}</option>`).join("")}</select>`;
+  const body=NT.loading&&NT.loaded!==D.level?`<div class="card"><p style="margin:0">Loading notes…</p></div>`:
+   `<div class="nsec"><h2>ChartedGyan notes</h2><small>${ch?esc(ch):"All chapters of "+esc(n)}</small></div>
+    <div class="tlist">${off.length?off.map(noteRow).join(""):`<div class="trow"><div class="tn"><small>${NT.err?"Notes could not load right now. Please try again later.":"Our notes for this chapter are on the way."}</small></div></div>`}</div>
+    <div class="nsec"><div><h2>Notes community</h2><small>Notes shared by students. The more upvotes, the higher it goes.</small></div><button class="go nup pvkeep" onclick="openNoteUp()">⬆ Upload your notes</button></div>
+    <div class="tlist">${com.length?com.map(noteRow).join(""):`<div class="trow"><div class="tn"><small>No community notes here yet. Be the first to share yours.</small></div></div>`}</div>`;
+  return `${BK()}<h1 class="dh">Hi, @${esc(meName())} 👋</h1><p class="lead">You don’t need a teacher to make you understand. Our notes are enough, and our notes community is the best place to learn from.</p>
+  ${chips}<div class="nfil">${sel}</div>${body}`;
+}
+function openNote(id){
+  if(!canPost()){toast("Log in to read notes");return}
+  const w=window.open(location.pathname+"?nv="+encodeURIComponent(id),"_blank","noopener");
+  if(!w)toast("Please allow pop-ups to open the notes");
+}
+async function voteNote(id,v){
+  if(needLogin())return;
+  const r=NT.rows.find(x=>x.id===id);if(!r)return;
+  const cur=NT.my[id]||0,nv=cur===v?0:v;r.score+=nv-cur;NT.my[id]=nv;refresh();
+  try{
+    const q=nv===0?await sb.from("note_votes").delete().eq("note_id",id).eq("user_id",USER.id):await sb.from("note_votes").upsert({note_id:id,user_id:USER.id,v:nv});
+    if(q.error)throw q.error;
+  }catch(e){r.score-=nv-cur;NT.my[id]=cur;refresh();toast("Could not save your vote")}
+}
+async function delNote(id){
+  if(!confirm("Delete this note?"))return;
+  const r=NT.rows.find(x=>x.id===id);
+  try{const q=await sb.from("notes").delete().eq("id",id);if(q.error)throw q.error;try{await sb.from("note_votes").delete().eq("note_id",id)}catch(e){}NT.rows=NT.rows.filter(x=>x.id!==id);refresh();toast("Note deleted")}catch(e){toast("Could not delete")}
+}
+function openNoteUp(){
+  if(needLogin())return;
+  const sub=subs(),f=Math.min(D.psub||0,sub.length-1);
+  $("nusub").innerHTML=sub.map((x,i)=>`<option value="${i}" ${i===f?"selected":""}>${esc(x)}</option>`).join("");
+  noteUpCh();$("nutt").value="";$("nufile").value="";$("num").textContent="PDF only, up to 10 MB.";$("nugo").disabled=false;$("nup").hidden=false;
+}
+function noteUpCh(){
+  const n=sub0();const chs=(SYLL[D.level][n]||[]).map(c=>c.ch);
+  $("nuch").innerHTML=chs.map((c,i)=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  const cur=nChs()[D.nch];if(D.nch>=0&&$("nusub").value==String(Math.min(D.psub||0,subs().length-1))&&cur)$("nuch").value=cur;
+}
+const sub0=()=>subs()[+$("nusub").value||0];
+function closeNoteUp(){$("nup").hidden=true}
+async function submitNote(){
+  const t=$("nutt").value.trim(),file=$("nufile").files[0],n=sub0(),ch=$("nuch").value,m=$("num");
+  if(t.length<3){m.textContent="Add a title (at least 3 letters).";return}
+  if(!file){m.textContent="Choose a PDF file.";return}
+  if(file.type!=="application/pdf"&&!/\.pdf$/i.test(file.name)){m.textContent="Only PDF files are allowed.";return}
+  if(file.size>10*1048576){m.textContent="File is too large. Maximum is 10 MB.";return}
+  $("nugo").disabled=true;m.textContent="Uploading…";
+  try{
+    const path=USER.id+"/"+Date.now()+".pdf";
+    let q=await sb.storage.from("notes").upload(path,file,{contentType:"application/pdf",upsert:false});if(q.error)throw q.error;
+    q=await sb.from("notes").insert({level:D.level,subject:n,chapter:ch,title:t,kind:"community",file_path:path,user_id:USER.id,uploader:meName()});
+    if(q.error){try{await sb.storage.from("notes").remove([path])}catch(e){}throw q.error}
+    closeNoteUp();toast("Your notes are live. Thank you!");await loadNotes(true);
+  }catch(e){m.textContent="Upload failed. Please try again.";$("nugo").disabled=false}
+}
+// ----- protected note viewer (opens in its own tab: ?nv=<id>) -----
+const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/";
+async function noteViewer(id){
+  document.querySelectorAll("body>*").forEach(e=>{if(e.tagName!=="SCRIPT")e.hidden=true});
+  document.title="ChartedGyan Notes";
+  const st=document.createElement("style");
+  st.textContent=`html,body{background:#14101f!important;margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #nvw{min-height:100vh;color:#e9e3f7;font-family:inherit}#nvw .nvh{position:sticky;top:0;z-index:5;background:#1d1830;border-bottom:1px solid #342b52;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  #nvw .nvh b{font-size:15px}#nvw .nvh small{color:#a99ccc}#nvw .nvp{max-width:900px;margin:14px auto;padding:0 10px}#nvw canvas{display:block;width:100%;height:auto;background:#fff;border-radius:6px;margin:0 0 12px;pointer-events:none}
+  #nvw .nvm{text-align:center;padding:90px 20px;color:#cfc4ec}#nvw .nvm a{color:#b9a0f5}
+  #nvw.cover .nvp{visibility:hidden}#nvw.cover::after{content:"Content hidden. Return to this tab to keep reading.";position:fixed;inset:0;background:#14101f;color:#cfc4ec;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:20}
+  @media print{body *{display:none!important}}`;
+  document.head.appendChild(st);
+  const root=document.createElement("div");root.id="nvw";document.body.appendChild(root);
+  const msg=(h)=>root.innerHTML=`<div class="nvm">${h}</div>`;
+  msg("Opening your notes…");
+  const block=e=>e.preventDefault();
+  ["contextmenu","dragstart","selectstart","copy","cut"].forEach(t=>document.addEventListener(t,block));
+  let tm;const hide=(ms)=>{root.classList.add("cover");clearTimeout(tm);if(ms)tm=setTimeout(()=>{if(document.hasFocus())root.classList.remove("cover")},ms)};
+  window.addEventListener("blur",()=>hide());window.addEventListener("focus",()=>{if(!tm||true)root.classList.remove("cover")});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)hide();else root.classList.remove("cover")});
+  document.addEventListener("keydown",e=>{
+    const k=(e.key||"").toLowerCase(),c=e.ctrlKey||e.metaKey;
+    if(k==="printscreen"||k==="meta"&&false||(c&&["p","s","c","a","u","x"].includes(k))||(c&&e.shiftKey&&["i","j","c","s","3","4","5"].includes(k))||k==="f12"||(e.metaKey&&e.shiftKey)){
+      block(e);hide(2500);try{navigator.clipboard.writeText("")}catch(x){}}
+  });
+  document.addEventListener("keyup",e=>{if((e.key||"")==="PrintScreen"){try{navigator.clipboard.writeText("")}catch(x){}hide(2500)}});
+  try{
+    if(!sb){msg("Notes are not available right now.");return}
+    const s=await sb.auth.getSession();const u=s.data&&s.data.session&&s.data.session.user;
+    if(!u){msg(`Please log in to read notes.<br><br><a href="${location.pathname}">Go to ChartedGyan</a>`);return}
+    const who="@"+(((u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||"").split(" ")[0]||"student")+" · "+(u.email||"");
+    const r=await sb.from("notes").select("title,file_path,subject,chapter").eq("id",id).single();
+    if(r.error||!r.data){msg("This note is not available.");return}
+    const su=await sb.storage.from("notes").createSignedUrl(r.data.file_path,300);
+    if(su.error||!su.data){msg("This note file is not uploaded yet.");return}
+    const buf=await (await fetch(su.data.signedUrl)).arrayBuffer();
+    const pdfjs=await import(PDFJS+"pdf.min.mjs");pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.mjs";
+    const pdf=await pdfjs.getDocument({data:buf}).promise;
+    root.innerHTML=`<div class="nvh"><div><b>${esc(r.data.title)}</b><br><small>${esc(r.data.subject)} · ${esc(r.data.chapter)}</small></div><small>Protected notes · ${esc(who)}</small></div><div class="nvp" id="nvp"></div>`;
+    const box=$("nvp"),dpr=Math.min(window.devicePixelRatio||1,2);
+    for(let i=1;i<=pdf.numPages;i++){
+      const pg=await pdf.getPage(i),vp0=pg.getViewport({scale:1}),sc=Math.min(2.2,(Math.min(880,window.innerWidth-20)*dpr)/vp0.width),vp=pg.getViewport({scale:sc});
+      const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;box.appendChild(cv);
+      const cx=cv.getContext("2d");await pg.render({canvasContext:cx,viewport:vp}).promise;
+      cx.save();cx.globalAlpha=.1;cx.fillStyle="#2a1458";cx.font="600 "+Math.round(vp.width/38)+"px sans-serif";cx.rotate(-Math.PI/7);
+      for(let y=-vp.width;y<vp.height*1.3;y+=vp.width/5)for(let x=-vp.width/2;x<vp.width*1.2;x+=vp.width/1.6)cx.fillText(who,x,y);
+      cx.restore();
+    }
+  }catch(e){msg("Could not open these notes. Please close this tab and try again.")}
 }
 const vMocks=()=>`${BK()}<h1 class="dh">Mocks</h1><p class="lead">Full-length mock tests in exam conditions.</p>${emptyBox("🎯","Mocks are being prepared","Full-length timed mocks for "+LABEL[D.level]+" will appear here soon.")}`;
 const vSubjT=()=>`${BK()}<h1 class="dh">Subject Tests</h1><p class="lead">One test for the whole subject, to see where you stand.</p>${emptyBox("📚","Subject tests are being prepared","Pick a subject and test yourself across all its chapters. Coming soon.")}`;
@@ -2243,7 +2364,6 @@ function vBoard(){
 
 // ----- updates, reminders, notifications -----
 const UPDATES=[
- {id:"u6",ic:"🎥",t:"Study Rooms",d:"Join a live video room for your subject and study together with other students.",dt:"27 Nov 2026"},
  {id:"u5",ic:"💬",t:"Community",d:"Ask doubts, answer other students, upvote and repost. You can also share any practice question as a thread.",dt:"27 Nov 2026"},
  {id:"u4",ic:"🧭",t:"Left sidebar on laptop",d:"Jump between Practice, Concept, Papers and Analysis without leaving your page.",dt:"25 Nov 2026"},
  {id:"u3",ic:"🔥",t:"Streak calendar and XP target",d:"Tap the flame in the top bar to see your month and set a daily XP target.",dt:"25 Nov 2026"},
@@ -2407,50 +2527,9 @@ function doRepost(){
 }
 
 
-// ----- study rooms -----
-const ROOM_DOMAIN="meet.jit.si"; // swap for your own Jitsi / JaaS domain when you go live
-const ROOMEMO=["📒","⚖️","➗","📈","🧮","📊","🧾","🔍"];
-const slugR=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const roomList=()=>[...subs(),"Open lounge"];
-const roomEmo=i=>i>=subs().length?"☕":ROOMEMO[i%ROOMEMO.length];
-const roomSlug=n=>"chartedgyan-"+(D.level==="Foundation"?"found":"inter")+"-"+slugR(n);
-function vRooms(){
-  const L=roomList();
-  return `<div class="chead"><div><h1 class="dh" style="margin:0">Study Rooms</h1><p class="lead" style="margin:2px 0 0">Never study alone. Pick your subject and study together on video.</p></div></div>
-  <div class="rfeat">${[["🎥","Video"],["🎤","Voice"],["🖥","Share screen"],["💬","Chat"],["✋","Raise hand"],["👥","Participants"]].map(x=>`<span>${x[0]} ${x[1]}</span>`).join("")}</div>
-  <div class="rgrid">${L.map((n,i)=>`<div class="rcard"><div class="rem">${roomEmo(i)}</div><div class="rbody"><b>${esc(n)}</b><small>${i>=subs().length?"Take a break, chat or study quietly together.":"Study "+esc(n)+" with other students."}</small></div><button class="go sm" onclick="enterRoom(${i})">Join room</button></div>`).join("")}</div>
-  <div class="card rrules"><h2>Room rules</h2><ul><li>Be kind and respectful. Everyone is here to learn.</li><li>Your mic and camera start off. Turn them on only if you want to.</li><li>Do not share personal details, and do not record other students.</li><li>Leave anytime with the Leave room button.</li></ul></div>`;
-}
-function enterRoom(i){if(needLogin())return;ROOM.i=i;ROOM.sub=roomList()[i];show("room")}
-function vRoom(){
-  const n=ROOM.sub||roomList()[0],e=roomEmo(ROOM.i||0);
-  return `${BK()}<div class="card rpre"><div class="rem big">${e}</div><h2>${esc(n)} room</h2><p>You are about to join a live video room with other ChartedGyan students.</p>
-  <ul class="rtips"><li>🎤 Your mic starts muted</li><li>🎥 Your camera starts off</li><li>🖥 You can share your screen and use the chat</li><li>✋ Raise your hand to ask a question</li></ul>
-  <button class="go" onclick="joinNow()">Join now</button><p class="cnote" style="text-align:left;margin-top:10px">The room opens a secure video call. Your browser will ask for camera and microphone permission.</p></div>`;
-}
-function loadJitsi(){
-  if(window.JitsiMeetExternalAPI)return Promise.resolve();
-  return new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://"+ROOM_DOMAIN+"/external_api.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-}
-function joinNow(){
-  if(needLogin())return;
-  const n=ROOM.sub,rn=roomSlug(n),e=roomEmo(ROOM.i||0);ROOM.joined=true;
-  dmain.innerHTML=`<div class="rhd"><div><b>${e} ${esc(n)} room</b><small>Be kind. Your mic and camera start off.</small></div><div class="rha"><a class="ghost" target="_blank" rel="noopener" href="https://${ROOM_DOMAIN}/${rn}">Open in new tab ↗</a><button class="go" onclick="leaveRoom()">Leave room</button></div></div><div id="jcall" class="jcall"><div class="jload">Connecting to the room…</div></div>`;
-  loadJitsi().then(()=>{
-    if(!ROOM.joined)return;const box=$("jcall");box.innerHTML="";
-    ROOM.api=new JitsiMeetExternalAPI(ROOM_DOMAIN,{roomName:rn,parentNode:box,width:"100%",height:"100%",
-      userInfo:{displayName:"@"+meName()},
-      configOverwrite:{subject:n+" · ChartedGyan",prejoinPageEnabled:false,startWithAudioMuted:true,startWithVideoMuted:true,disableDeepLinking:true,disableInviteFunctions:true,toolbarButtons:["microphone","camera","desktop","chat","raisehand","participants-pane","tileview","fullscreen","settings","hangup"]},
-      interfaceConfigOverwrite:{SHOW_JITSI_WATERMARK:false,SHOW_BRAND_WATERMARK:false,MOBILE_APP_PROMO:false}});
-    ROOM.api.addListener("readyToClose",leaveRoom);
-  }).catch(()=>{
-    if(!ROOM.joined)return;$("jcall").innerHTML=`<div class="jload"><b>The room could not load inside the page.</b><p>No problem. Open it in a new tab instead.</p><a class="go" style="display:inline-block;width:auto;padding:9px 20px;border-radius:9px;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://${ROOM_DOMAIN}/${rn}">Open study room ↗</a></div>`;
-  });
-}
-function leaveRoom(){try{ROOM.api&&ROOM.api.dispose()}catch(e){}ROOM.api=null;ROOM.joined=false;show("rooms")}
 function previewAt(v){showPreview();show(v)}
 
-const V={ldr:vLdr,notes:vNotes,pattempt:vPAttempt,pexplore:vPExplore,pweight:vPWeight,ppdf:vPPdf,mocks:vMocks,subjt:vSubjT,abc:vAbc,rooms:vRooms,room:vRoom,community:vCommunity,thread:vThread,updates:vUpdates,news:vNews,newupd:vNewUpd,resp:vResp,notif:vNotif,home:vHome,practice:vPractice,topics:vTopics,cases:vCases,calci:vCalci,syllabus:vSyllabus,concept:vConcept,papers:vPapersHub,analysis:vAnalysis,pyq:()=>{D.pk="pyq";return vPAttempt()},mtp:()=>{D.pk="mtp";return vPAttempt()},rtp:()=>{D.pk="rtp";return vPAttempt()},run:vRun,flash:vFlash,kw:vKw,fm:vFm,doubts:vDoubts,activity:vActivity,swot:vSwot,res:vRes,kotd:()=>vKotd(false),board:vBoard};
+const V={ldr:vLdr,notes:vNotes,pattempt:vPAttempt,pexplore:vPExplore,pweight:vPWeight,ppdf:vPPdf,mocks:vMocks,subjt:vSubjT,abc:vAbc,community:vCommunity,thread:vThread,updates:vUpdates,news:vNews,newupd:vNewUpd,resp:vResp,notif:vNotif,home:vHome,practice:vPractice,topics:vTopics,cases:vCases,calci:vCalci,syllabus:vSyllabus,concept:vConcept,papers:vPapersHub,analysis:vAnalysis,pyq:()=>{D.pk="pyq";return vPAttempt()},mtp:()=>{D.pk="mtp";return vPAttempt()},rtp:()=>{D.pk="rtp";return vPAttempt()},run:vRun,flash:vFlash,kw:vKw,fm:vFm,doubts:vDoubts,activity:vActivity,swot:vSwot,res:vRes,kotd:()=>vKotd(false),board:vBoard};
 
 // ----- database -----
 async function saveAttempt(){
