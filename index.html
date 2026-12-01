@@ -1999,7 +1999,6 @@ async function noteViewer(id){
     if(!sb){msg("Notes are not available right now.");return}
     const s=await sb.auth.getSession();const u=s.data&&s.data.session&&s.data.session.user;
     if(!u){msg(`Please log in to read notes.<br><br><a href="${location.pathname}">Go to ChartedGyan</a>`);return}
-    const who="@"+(((u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||"").split(" ")[0]||"student")+" · "+(u.email||"");
     const r=await sb.from("notes").select("title,file_path,subject,chapter").eq("id",id).single();
     if(r.error||!r.data){msg("This note is not available.");return}
     const su=await sb.storage.from("notes").createSignedUrl(r.data.file_path,300);
@@ -2007,15 +2006,12 @@ async function noteViewer(id){
     const buf=await (await fetch(su.data.signedUrl)).arrayBuffer();
     const pdfjs=await import(PDFJS+"pdf.min.mjs");pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.mjs";
     const pdf=await pdfjs.getDocument({data:buf}).promise;
-    root.innerHTML=`<div class="nvh"><div><b>${esc(r.data.title)}</b><br><small>${esc(r.data.subject)} · ${esc(r.data.chapter)}</small></div><small>Protected notes · ${esc(who)}</small></div><div class="nvp" id="nvp"></div>`;
+    root.innerHTML=`<div class="nvh"><div><b>${esc(r.data.title)}</b><br><small>${esc(r.data.subject)} · ${esc(r.data.chapter)}</small></div><small>ChartedGyan Notes</small></div><div class="nvp" id="nvp"></div>`;
     const box=$("nvp"),dpr=Math.min(window.devicePixelRatio||1,2);
     for(let i=1;i<=pdf.numPages;i++){
       const pg=await pdf.getPage(i),vp0=pg.getViewport({scale:1}),sc=Math.min(2.2,(Math.min(880,window.innerWidth-20)*dpr)/vp0.width),vp=pg.getViewport({scale:sc});
       const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;box.appendChild(cv);
       const cx=cv.getContext("2d");await pg.render({canvasContext:cx,viewport:vp}).promise;
-      cx.save();cx.globalAlpha=.1;cx.fillStyle="#2a1458";cx.font="600 "+Math.round(vp.width/38)+"px sans-serif";cx.rotate(-Math.PI/7);
-      for(let y=-vp.width;y<vp.height*1.3;y+=vp.width/5)for(let x=-vp.width/2;x<vp.width*1.2;x+=vp.width/1.6)cx.fillText(who,x,y);
-      cx.restore();
     }
   }catch(e){msg("Could not open these notes. Please close this tab and try again.")}
 }
