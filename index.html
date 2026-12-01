@@ -1242,7 +1242,7 @@ function closeIntro(){$("intro").hidden=true;if(USER)ls.set("cg-intro-"+USER.id,
 function showIntro(){$("intro").hidden=false}
 function enterDash(){
   applyProfile();paintHeader();
-  const uid=USER?USER.id:"preview";let v=ls.get("cg-view-"+uid,"home");
+  const uid=USER?USER.id:"preview";let v="home";
   if(!V[v]||v==="run")v="home";
   try{history.replaceState({cg:1,app:1,base:1,v:v},"",location.pathname);history.pushState({cg:1,app:1,v:v},"")}catch(e){}
   show(v,null,true);loadHistory();setTimeout(maybeIntro,500);
@@ -2180,7 +2180,12 @@ function mark(ok){
 // ----- my keywords (saved from anywhere on the site) -----
 const kwKey=()=>"cg-mykw-"+D.level+"-"+(USER?USER.id:"preview");
 const myKw=()=>ls.get(kwKey(),[]);
-function vKw(){
+function vKw(){return vKw0()+bankHtml()}
+function bankHtml(){
+  const B=bankKw();if(!B.length)return "";const q=(D.kwq||"").toLowerCase();
+  return `<div class="sh">FROM CHARTEDGYAN NOTES · OVERHEADS</div><p class="lead" style="margin-top:0">Key terms from the Overheads and Machine Hour Rate notes. Tap + to add one to your list.</p>`+B.map((k,i)=>({k,i})).filter(o=>!q||(o.k.w+" "+o.k.m).toLowerCase().includes(q)).map(o=>`<div class="card"><div class="kwl"><div><h3>${esc(o.k.w)}</h3><p>${esc(o.k.m)}</p>${o.k.ex?`<small>e.g. ${esc(o.k.ex)}</small>`:""}</div><button class="ghost nsm pvkeep" onclick="saveBank(${o.i})">+ Save</button></div></div>`).join("");
+}
+function vKw0(){
   const L=myKw(),q=(D.kwq||"").toLowerCase(),sh2=L.filter(k=>!q||(k.w+" "+k.m).toLowerCase().includes(q));
   return `${BK()}<h1 class="dh">Keyword List</h1><p class="lead">Every keyword you save lands here, ready for quick revision.</p>
   <div class="card kfeat"><b>How to save a keyword</b><p style="margin:6px 0 0">Select a word or phrase in any question, case study or page. A small box appears with its meaning. Tap <b>Save to my list</b>.</p></div>
@@ -2239,7 +2244,7 @@ function onSel(e){
 }
 async function lookup(t){
   const w=t.trim();
-  const own=[...DATA.Foundation.kw,...DATA.Inter.kw].find(k=>k.w.toLowerCase()===w.toLowerCase());
+  const own=[...DATA.Foundation.kw,...DATA.Inter.kw,...(typeof KWBANK!=="undefined"?KWBANK:[])].find(k=>k.w.toLowerCase()===w.toLowerCase());
   if(own)return own.m;
   try{
     if(!/\s/.test(w)){
@@ -2286,7 +2291,7 @@ function vFm(){
   return `${BK()}<h1 class="dh">Formulas</h1><p class="lead">Subject-wise formulas for quick revision. ${SAMPLE} Compiled from standard ICAI-level textbook formulas, so cross-check with your Study Material.</p>
   <div class="chips wrap">${S.map((s,k)=>`<button class="${k===i?"on":""}" onclick="D.fsub=${k};refresh()">${s}</button>`).join("")}</div>
   <input class="inp" placeholder="Search formulas" value="${esc(D.fq||"")}" onchange="D.fq=this.value;refresh()" aria-label="Search formulas">
-  ${L.length?L.map(it=>`<div class="card"><b>${it[0]}</b><div class="formula">${it[1]}</div></div>`).join(""):`<div class="card"><p style="margin:0">${(FORM[n]||[]).length?"No formula matches your search.":"This subject is mostly theory and has no standard formulas."}</p></div>`}`;
+  ${L.length?L.map(it=>`<div class="card"><b>${it[0]}</b><div class="formula">${it[1]}</div>${it[2]?`<small style="color:var(--mute);display:block;margin-top:8px">${esc(it[2])}</small>`:""}</div>`).join(""):`<div class="card"><p style="margin:0">${(FORM[n]||[]).length?"No formula matches your search.":"This subject is mostly theory and has no standard formulas."}</p></div>`}`;
 }
 
 // ----- doubts: search, then ask -----
@@ -2297,7 +2302,7 @@ function vDoubts(){
   const mine=myDoubtPosts();
   return `${BK()}<h1 class="dh">Doubts</h1><p class="lead">Type anything you are stuck on. We search past doubts first, and you can ask a new one if nothing helps.</p>
   <div class="dsb"><input id="dq" class="inp" placeholder="Search or ask a doubt, e.g. why is Capital credited?" value="${esc(D.dq||"")}" oninput="D.dq=this.value;clearTimeout(window._dqt);window._dqt=setTimeout(()=>{refresh();const e=$('dq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},350)" onkeydown="if(event.key==='Enter')askDoubt()"></div>
-  ${q.length>=3?`<div class="dsr">${hits.length?`<div class="sh" style="margin-top:20px">SIMILAR DOUBTS</div>`+hits.map(p=>postCard(p,d,false)).join(""):`<div class="card"><p style="margin:0">No similar doubt found yet.</p></div>`}<button class="go" onclick="askDoubt()">Ask this as a new doubt</button></div>`:""}
+  ${q.length>=3?`<div class="dsr">${noteHits(q).length?`<div class="sh" style="margin-top:20px">FROM CHARTEDGYAN NOTES</div>`+noteHits(q).join(""):""}${hits.length?`<div class="sh" style="margin-top:20px">SIMILAR DOUBTS</div>`+hits.map(p=>postCard(p,d,false)).join(""):`<div class="card"><p style="margin:0">No similar doubt found yet.</p></div>`}<button class="go" onclick="askDoubt()">Ask this as a new doubt</button></div>`:""}
   ${mine.length?`<div class="sh">YOUR DOUBTS</div>`+mine.map(p=>`<div class="card rowb" style="cursor:pointer" onclick="openThread('${p.id}')"><div><b>${esc(p.title)}</b><div style="color:var(--mute);font-size:13px;margin-top:4px">${(p.comments||[]).length} answer${(p.comments||[]).length===1?"":"s"} · ${ago(p.t)}</div></div><span>›</span></div>`).join(""):""}`;
 }
 function askDoubt(){
@@ -2546,6 +2551,186 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 const xo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,st=performance.now();
   (function f(t){const k=Math.min(1,(t-st)/1600);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString("en-IN");if(k<1)requestAnimationFrame(f)})(st);xo.unobserve(el)}),{threshold:.4});
 document.querySelectorAll("[data-to]").forEach(el=>xo.observe(el));
+// ===== Notes-pack content: Overheads & Machine Hour Rate (CA Inter, Cost & Management Accounting, ICAI Ch. "Overheads - Absorption Costing Method") =====
+const OHCH="Overheads - Absorption Costing Method",OHSUB="Cost & Management Accounting";
+const OH={
+kw:[
+ ["Overheads","Indirect costs that cannot be conveniently traced to one specific cost unit or job. Overheads = indirect material + indirect labour + indirect expenses.","Factory rent, supervisor salary, machine insurance, factory lighting."],
+ ["Allocation","Charging the whole, identifiable cost to the one department that incurred it.","A department with its own sub-meter is charged its measured power bill directly."],
+ ["Apportionment","Sharing a common cost among departments on a suitable basis.","Factory rent split by floor area."],
+ ["Primary distribution","Allocation and apportionment of overheads among all relevant departments, production as well as service.","The first round of the overhead distribution statement."],
+ ["Secondary distribution","Re-distribution of service department costs to the production departments that benefit.","The second round, after primary distribution."],
+ ["Production department","A department directly involved in producing goods or delivering the main service.","Machining, assembly, finishing."],
+ ["Service department","A department that does not make the final output but supports other departments.","Canteen, IT, maintenance, stores, time office."],
+ ["Direct re-distribution method","Service department costs go only to production departments. Services between service departments are ignored.","Service A's cost is sent straight to production, even though it helped Service B."],
+ ["Step method","Also called the non-reciprocal method. Service departments are closed one by one in a sequence, and a closed department is never charged again.","A helps B but B does not help A."],
+ ["Reciprocal method","Used when service departments render services to each other. Mutual services are recognised in full.","Canteen serves maintenance and maintenance serves canteen."],
+ ["Simultaneous equations method","A reciprocal technique: write one equation per service department, including the share received from the other, and solve them together.","A = own cost + 10% of B; B = own cost + 20% of A."],
+ ["Repeated distribution method","A reciprocal technique: redistribute costs again and again using the agreed percentages until the service department balances are exhausted or negligible.",""],
+ ["Trial and error method","A reciprocal technique: keep redistributing between service departments until the balance is negligible, then redistribute to production.",""],
+ ["Machine hour rate","The cost of running a machine for one hour. Used where machines are the main factor of production.","Machine hour rate = total machine cost ÷ effective machine hours."],
+ ["Direct machine hour rate","A machine hour rate that includes only expenses directly connected with the machine.","Power, machine depreciation, repairs, insurance."],
+ ["Comprehensive machine hour rate","A machine hour rate that adds a suitable share of department-level manufacturing expenses to the direct machine expenses.","Supervision, shop cleaning and lighting, consumables, rent and rates."],
+ ["Standing charges","Machine costs that stay constant irrespective of machine operation for the period. Also called fixed charges.","Rent, insurance, supervisor salary, time-based depreciation."],
+ ["Running charges","Machine costs that vary with machine operation or activity. Also called variable charges.","Power, consumables, activity-based repairs, activity-based depreciation."],
+ ["Effective machine hours","Hours in which the machine actually works productively. Total machine hours minus idle or unproductive hours.","192 total hours minus 16 set-up hours gives 176."],
+ ["Set-up time","Time taken to prepare a machine for production. Normally treated as unproductive idle time.","Adjusting, cleaning and fitting tools before the job starts."],
+ ["Overhead absorption","Charging the production overhead of a department or cost centre to its output (products, jobs or services).","Absorbed OH = predetermined rate × actual activity."],
+ ["Predetermined overhead rate","Rate set in advance using budgeted overheads and a budgeted activity base.","Budgeted OH ÷ budgeted machine hours."],
+ ["Under-absorption","Absorbed overhead is less than actual overhead incurred. Products were charged too little.","Actual ₹12,000, absorbed ₹10,800: under by ₹1,200."],
+ ["Over-absorption","Absorbed overhead is more than actual overhead incurred. Products were charged too much.","Actual ₹12,000, absorbed ₹13,200: over by ₹1,200."],
+ ["Supplementary rate","A rate used to adjust WIP, finished goods and cost of sales when a large, normal under or over absorption must be spread over production.","Under or over absorbed OH ÷ relevant units produced."],
+ ["Two-tier machine hour rate","Class-note technique: two separate rates are worked out, one for set-up hours and one for operating hours. Set-up hours are treated as productive here.","Asked when set-up and operation hours are given separately."],
+ ["Controllable overhead","An overhead that management can influence through its decisions and policies.","Uncontrollable overheads cannot be influenced in the relevant context."]
+].map(a=>({w:a[0],m:a[1],ex:a[2],ch:OHCH})),
+cards:[
+ ["What are overheads?","Indirect costs that cannot be conveniently traced to one cost unit or job. Indirect material + indirect labour + indirect expenses."],
+ ["Name the four classification lenses for overheads.","Function (production, administration, selling and distribution), nature/behaviour (fixed, variable, semi-variable), element (indirect material, indirect employee cost, indirect expenses) and control (controllable or uncontrollable)."],
+ ["Three parts of the overhead journey?","1. Distribute (collect and assign to departments). 2. Recover (absorb into products or jobs). 3. Check (under or over absorption)."],
+ ["Production vs service department?","Production directly makes the output (machining, assembly). Service supports other departments (canteen, IT, maintenance, stores)."],
+ ["Allocation or apportionment: factory rent shared by many departments?","Apportionment. It is a common cost shared on a suitable basis, such as floor area."],
+ ["Allocation or apportionment: a department's own sub-metered electricity?","Allocation. The bill is directly traceable to one department."],
+ ["What decides allocation vs apportionment?","The cost's relationship with the cost centre, not the nature of the expense."],
+ ["What should the choice of apportionment base consider?","Economy, practicability, equitability and reliability."],
+ ["Primary vs secondary distribution?","Primary: allocate and apportion overheads to all relevant departments. Secondary: redistribute service department costs to production departments."],
+ ["Suggested basis for canteen and welfare?","Number of direct workers or employees."],
+ ["Suggested basis for the stores department?","Number of requisitions, or weight or value of material issued."],
+ ["Suggested basis for transport department?","Truck hours, mileage, tonnage, ton-hours or packages handled."],
+ ["Suggested basis for lighting?","Floor area, cubic content, light points or wattage."],
+ ["What if the question gives no basis for apportionment?","Use a logical basis that reflects the benefit received or service used. If the question states a basis, always use that."],
+ ["Direct re-distribution method in one line?","Service department costs go straight to production departments only. Inter-service benefits are ignored."],
+ ["Step method in one line?","Close service departments one by one in a sequence. Never charge a closed department again."],
+ ["Which service department comes first in the step method?","Follow the question's order. If none is given, start with the department serving the maximum number of other departments."],
+ ["When is the reciprocal method used?","When service departments render services to each other (A serves B and B serves A)."],
+ ["Three reciprocal techniques?","Simultaneous equations, repeated distribution, and trial and error."],
+ ["Step method: what to do with a zero-balance service department?","Ignore it for further distribution. Do not distribute any cost back to a closed department."],
+ ["What is a machine hour rate?","The cost of running a machine for one hour. Machine hour rate = total machine cost ÷ effective machine hours."],
+ ["Direct vs comprehensive machine hour rate?","Direct: only machine-related expenses. Comprehensive: direct machine expenses plus a suitable share of department overheads."],
+ ["Formula: effective machine hours","Total machine hours − idle or unproductive hours."],
+ ["Standing charges vs running charges?","Standing (fixed) stay constant irrespective of machine operation. Running (variable) change with machine operation or activity."],
+ ["Depreciation: fixed or variable for machine hour rate?","Life expressed in years (time-based): fixed. Life linked to machine hours or usage (activity-based): variable."],
+ ["Repairs and maintenance: fixed or variable?","As per the question's assumption or data. Do not force one classification."],
+ ["Set-up hours: normal assumption?","Treated as unproductive idle hours, with no power consumed, unless the question says otherwise."],
+ ["Formula: power cost","Units per hour × power-consuming hours × rate per unit."],
+ ["Common mistake in power cost?","Multiplying by total scheduled hours when set-up or idle hours use no power. Use only the power-consuming hours."],
+ ["Six steps for a machine hour rate question?","1 Effective hours. 2 Sort time data. 3 Calculate each expense for the period. 4 Classify fixed and variable. 5 Total costs. 6 Divide by effective hours."],
+ ["When is a two-tier machine hour rate used?","When the question asks for two rates, or gives set-up and operation hours separately for a job's cost. It is a class-note technique."],
+ ["Formula: predetermined overhead rate","Budgeted overheads ÷ budgeted activity base."],
+ ["Fixed vs variable manufacturing OH: absorption basis?","Fixed: normal capacity. Variable: actual production."],
+ ["List the six overhead absorption bases.","Direct material cost %, prime cost %, direct labour cost %, labour hour rate, machine hour rate, rate per unit of output."],
+ ["Formula: absorbed overhead","Predetermined overhead rate × actual activity."],
+ ["Under or over absorption?","Under: absorbed is less than actual. Over: absorbed is more than actual."],
+ ["Small normal under or over absorption: treatment?","Transfer to the Costing Profit and Loss Account."],
+ ["Large, normal estimation difference: treatment?","Use a supplementary rate to adjust WIP, finished goods and cost of sales."],
+ ["Abnormal under or over recovery: treatment?","Transfer to the Costing Profit and Loss Account."],
+ ["Formula: supplementary rate","Under or over absorbed overhead ÷ relevant units produced."]
+].map(a=>({f:a[0],b:a[1],ch:OHCH})),
+formulas:[
+ ["Overheads","Indirect material + Indirect labour + Indirect expenses","Overheads chapter"],
+ ["Effective machine hours","Total machine hours − Idle / unproductive hours","Example: 48 × 4 = 192 hrs, set-up 4 × 4 = 16 hrs, effective = 176 hrs"],
+ ["Power cost (machine hour rate)","Units per hour × Power-consuming hours × Rate per unit","Example: 20 × 176 × ₹0.80 = ₹2,816. Use only the hours in which power is consumed."],
+ ["Machine hour rate","(Total fixed cost + Total variable cost) ÷ Effective machine hours","Classify costs as per the question's data. Repairs and electricity depend on the question's assumption."],
+ ["Direct machine hour rate","Machine-related cost ÷ Productive machine hours","Machine-specific expenses only. A comprehensive rate also adds a share of department overheads."],
+ ["Predetermined overhead rate","Budgeted overhead ÷ Budgeted activity base","Pick the base given in the question."],
+ ["Direct material cost % rate","Budgeted OH ÷ Budgeted direct material cost × 100","Overhead absorption base"],
+ ["Prime cost % rate","Budgeted OH ÷ Budgeted prime cost × 100","Overhead absorption base"],
+ ["Direct labour cost % rate","Budgeted OH ÷ Budgeted direct labour cost × 100","Overhead absorption base"],
+ ["Labour hour rate (overheads)","Budgeted OH ÷ Budgeted direct labour hours","Overhead absorption base"],
+ ["Machine hour rate (absorption)","Budgeted OH ÷ Budgeted productive machine hours","Overhead absorption base"],
+ ["Rate per unit of output","Budgeted OH ÷ Budgeted units of output","Overhead absorption base"],
+ ["Absorbed overhead","Predetermined OH rate × Actual activity","Fixed OH on normal capacity, variable OH on actual production"],
+ ["Under / over absorption","Actual OH − Absorbed OH (positive = under, negative = over)","Derived from: under if actual > absorbed, over if absorbed > actual"],
+ ["Supplementary rate","Under / over absorbed OH ÷ Relevant units produced","Used for a large, normal estimation difference"]
+],
+tests:[
+ {id:"oh-dist",name:"Overheads: classification and distribution",qs:[
+  {q:"Factory rent benefits several departments. How is it charged to them?",o:["Allocation","Apportionment","Absorption"],a:1,why:"A common cost shared by several departments on a suitable basis, such as floor area, is apportioned."},
+  {q:"Department A has its own electricity sub-meter. Its measured power bill is charged to A. This is…",o:["Apportionment","Absorption","Allocation"],a:2,why:"A cost that can be traced wholly to one department is allocated."},
+  {q:"Primary distribution of overheads covers…",o:["Only production departments","Allocation and apportionment among all relevant departments, production and service","Only service departments"],a:1,why:"Primary distribution spreads overheads across all relevant departments. Secondary distribution then moves service department costs to production."},
+  {q:"Secondary distribution means…",o:["Re-distribution of service department costs to production departments","Absorption of overheads into products","Allocation of direct costs"],a:0,why:"After primary distribution, service department costs are redistributed to the production departments that benefit."},
+  {q:"Which of these is a service department?",o:["Machining","Assembly","Canteen"],a:2,why:"A canteen does not make the output. It supports other departments. Machining and assembly are production departments."},
+  {q:"A supervisor's salary is classified, by element, as…",o:["Indirect employee cost","Indirect material","Direct expense"],a:0,why:"By element, a foreman or supervisor salary is an indirect employee cost. Indirect material would be items like lubricants."},
+  {q:"Service departments A and B provide services to each other. Which method recognises this fully?",o:["Direct method","Reciprocal method","Step method with a closed department"],a:1,why:"Mutual or two-way service is the situation for the reciprocal method."},
+  {q:"In the step method, once a service department is closed…",o:["Its cost is distributed back to it later","It is reopened in the last step","No cost is distributed back to it"],a:2,why:"A closed service department is never charged again in the step method."},
+  {q:"The direct re-distribution method…",o:["Ignores services rendered between service departments","Solves simultaneous equations","Recognises all mutual services"],a:0,why:"Direct method sends service department costs only to production departments."},
+  {q:"A question gives the order in which service department costs must be distributed. What should you do?",o:["Start with the department serving the maximum departments","Follow the order given in the question","Use the reciprocal method"],a:1,why:"If the question specifies a method or sequence, always follow it. The maximum-service rule is only for when no order is given."},
+  {q:"Which basis suits apportioning the stores department's cost?",o:["Number of requisitions","Floor area","Number of workers"],a:0,why:"Stores cost follows usage of the stores, such as the number of requisitions or value or weight of material issued."}
+ ]},
+ {id:"oh-mhr",name:"Machine hour rate",qs:[
+  {q:"Weekly factory hours are 48, including 4 hours of unproductive set-up time. For a 4-week period, the effective machine hours are…",o:["176 hours","192 hours","188 hours"],a:0,why:"Total hours = 48 × 4 = 192. Set-up = 4 × 4 = 16. Effective hours = 192 − 16 = 176."},
+  {q:"A machine uses 20 units of power per hour at ₹0.80 per unit. No power is used in set-up. Power-consuming hours are 176. Power cost is…",o:["₹3,072","₹2,816","₹2,560"],a:1,why:"20 × 176 × ₹0.80 = ₹2,816. Total scheduled hours (192) would be the common mistake."},
+  {q:"Total machine hours are 240 and idle hours are 30. Effective machine hours are…",o:["270","210","200"],a:1,why:"Effective hours = total hours − idle hours = 240 − 30 = 210."},
+  {q:"Fixed cost is ₹15,000 and variable cost is ₹6,000. Effective machine hours are 210. The machine hour rate is…",o:["₹100 per hour","₹71.43 per hour","₹28.57 per hour"],a:0,why:"(15,000 + 6,000) ÷ 210 = ₹100 per hour."},
+  {q:"A machine consumes 15 units of power per hour at ₹0.80 per unit and runs 210 power-consuming hours. Power cost is…",o:["₹2,520","₹3,150","₹2,016"],a:0,why:"15 × 210 × ₹0.80 = ₹2,520."},
+  {q:"A machine's useful life is expressed in years. Depreciation for the machine hour rate is…",o:["Variable","Fixed","Ignored"],a:1,why:"Time-based depreciation is a fixed or standing charge. If life is linked to machine hours, it is variable."},
+  {q:"How should repairs and maintenance be classified in a machine hour rate statement?",o:["Always fixed","Always variable","As per the question's assumption or data"],a:2,why:"Do not force one classification. Follow what the question states."},
+  {q:"A comprehensive machine hour rate differs from a direct machine hour rate because it…",o:["Excludes power","Adds a suitable share of department overheads","Ignores depreciation"],a:1,why:"Comprehensive rate includes direct machine expenses plus a share of items like supervision, shop lighting and rent."},
+  {q:"The question says no power is consumed during set-up. Which hours do you use for power cost?",o:["Total scheduled hours","Power-consuming hours only","Idle hours"],a:1,why:"Use only the hours in which power is consumed. The question's statement always wins."},
+  {q:"Set-up time is normally treated as…",o:["Unproductive idle time","Productive time always","Part of the fixed rent"],a:0,why:"In the normal assumption set-up hours are unproductive. Only the two-tier technique treats them as productive."},
+  {q:"A question asks for two rates, one for set-up hours and one for operation hours. This is the…",o:["Direct method","Two-tier machine hour rate (class-note technique)","Step method"],a:1,why:"The two-tier rate is a technique from the coaching notes. The ICAI chapter does not name it separately, so follow what your class or the question requires."},
+  {q:"In a machine hour rate question, effective hours are used as the denominator because…",o:["The machine earns for the customer only in productive time","It is the easiest figure","Scheduled hours are always unknown"],a:0,why:"The rate should be spread over the hours that are chargeable or productive, not over idle time."}
+ ]},
+ {id:"oh-abs",name:"Overhead absorption, under and over absorption",qs:[
+  {q:"Actual overhead is ₹12,000 and absorbed overhead is ₹10,800. This is…",o:["Over-absorption of ₹1,200","Under-absorption of ₹1,200","Under-absorption of ₹10,800"],a:1,why:"Actual (12,000) is more than absorbed (10,800), so overhead is under-absorbed by ₹1,200."},
+  {q:"Actual overhead is ₹12,000 and absorbed overhead is ₹13,200. This is…",o:["Over-absorption of ₹1,200","Under-absorption of ₹1,200","Over-absorption of ₹13,200"],a:0,why:"Absorbed (13,200) is more than actual (12,000), so overhead is over-absorbed by ₹1,200."},
+  {q:"Budgeted overhead is ₹1,50,000 and budgeted machine hours are 25,000. The predetermined rate is…",o:["₹6 per machine hour","₹5 per machine hour","₹7.50 per machine hour"],a:0,why:"1,50,000 ÷ 25,000 = ₹6 per machine hour."},
+  {q:"Using that ₹6 rate, actual machine hours are 24,000 and actual overhead is ₹1,50,000. Absorbed overhead and result are…",o:["₹1,44,000, under-absorbed by ₹6,000","₹1,44,000, over-absorbed by ₹6,000","₹1,50,000, no difference"],a:0,why:"Absorbed = 6 × 24,000 = ₹1,44,000. Actual 1,50,000 is higher, so under-absorbed by ₹6,000."},
+  {q:"Budgeted overhead is ₹90,000 and budgeted direct labour hours are 30,000. The labour hour rate is…",o:["₹3 per hour","₹2.50 per hour","₹0.33 per hour"],a:0,why:"90,000 ÷ 30,000 = ₹3 per direct labour hour."},
+  {q:"Budgeted overhead is ₹60,000 and budgeted direct labour cost is ₹2,40,000. The direct labour cost percentage rate is…",o:["25%","40%","4%"],a:0,why:"60,000 ÷ 2,40,000 × 100 = 25%."},
+  {q:"Fixed manufacturing overhead is absorbed on the basis of…",o:["Actual production","Normal capacity","Sales value"],a:1,why:"Fixed manufacturing OH is absorbed on normal capacity. Variable manufacturing OH is absorbed on actual production."},
+  {q:"A small, normal under or over absorption is usually…",o:["Spread over WIP, finished goods and cost of sales","Transferred to the Costing Profit and Loss Account","Added to the next year's budget"],a:1,why:"A small normal difference should not unnecessarily alter individual product costs. It goes to the Costing P&L Account."},
+  {q:"A large under-absorption due to normal estimation differences is adjusted using…",o:["A supplementary rate","The reciprocal method","Direct allocation"],a:0,why:"A supplementary rate adjusts WIP, finished goods and cost of sales in proportion to the relevant quantities."},
+  {q:"Under-absorbed overhead is ₹6,000 and relevant units produced are 20,000. The supplementary rate is…",o:["₹0.30 per unit","₹3 per unit","₹0.03 per unit"],a:0,why:"6,000 ÷ 20,000 = ₹0.30 per unit."},
+  {q:"Under or over recovery caused by abnormal capacity utilisation or factory inefficiency is…",o:["Charged to products through a supplementary rate","Transferred to the Costing P&L Account","Ignored"],a:1,why:"Abnormal causes are not charged to product costs. They are transferred to the Costing P&L Account."},
+  {q:"A question names the absorption method to use. You should…",o:["Use the method named in the question","Always use machine hours","Compare all six methods first"],a:0,why:"Use the method given in the question. Only if none is specified, choose the basis that best reflects the activity and available data."}
+ ]},
+ {id:"oh-sort",name:"Rapid sort: overheads",qs:[
+  {q:"Factory rent shared across departments",o:["Allocation","Apportionment"],a:1,why:"A shared bill is apportioned."},
+  {q:"A department's own sub-metered power bill",o:["Allocation","Apportionment"],a:0,why:"One clear owner means allocation."},
+  {q:"Actual overhead is higher than absorbed overhead",o:["Under-absorption","Over-absorption"],a:0,why:"Actual > absorbed is under-absorption."},
+  {q:"Absorbed overhead is higher than actual overhead",o:["Under-absorption","Over-absorption"],a:1,why:"Absorbed > actual is over-absorption."},
+  {q:"Power consumed according to machine usage",o:["Standing (fixed) charge","Running (variable) charge"],a:1,why:"Usage-based costs such as power vary with machine operation."},
+  {q:"Supervisor's salary on a machine",o:["Standing (fixed) charge","Running (variable) charge"],a:0,why:"Salary does not change with machine operation in the period."},
+  {q:"Service department A helps B, but B never helps A",o:["Step method","Reciprocal method"],a:0,why:"One-way service means the step (non-reciprocal) method."},
+  {q:"Service departments A and B help each other",o:["Step method","Reciprocal method"],a:1,why:"Mutual service is the reciprocal method."},
+  {q:"Service costs go only to production, ignoring services between service departments",o:["Direct method","Step method"],a:0,why:"That is the direct re-distribution method."},
+  {q:"Set-up time in a normal machine hour rate question",o:["Productive hours","Unproductive idle hours"],a:1,why:"Normal assumption: set-up hours are unproductive."},
+  {q:"Small normal under or over absorption",o:["Costing P&L Account","Supplementary rate"],a:0,why:"A small difference is transferred to the Costing P&L Account."}
+ ]}
+],
+"case":{id:"i3",tag:"Cost & Management Accounting",title:"Macho Engineering and the machine hour rate",story:"Macho Engineering runs a machine for 48 hours a week. Each week includes 4 hours of set-up time, which is treated as unproductive, and no power is consumed in set-up. The period under study is 4 weeks. The machine uses 20 units of power per hour at ₹0.80 per unit. Other running costs (consumables) for the period are ₹704. Fixed (standing) charges for the period are ₹8,800.",qs:[
+ {q:"What are the effective machine hours for the 4 weeks?",o:["192 hours","176 hours","160 hours"],a:1,why:"Total hours = 48 × 4 = 192. Set-up = 4 × 4 = 16. Effective hours = 192 − 16 = 176."},
+ {q:"What is the power cost for the period?",o:["₹2,816","₹3,072","₹704"],a:0,why:"20 units × 176 hours × ₹0.80 = ₹2,816. Set-up hours consume no power, so they are excluded."},
+ {q:"What are the total variable (running) charges?",o:["₹2,816","₹3,520","₹12,320"],a:1,why:"Power ₹2,816 + consumables ₹704 = ₹3,520."},
+ {q:"What is the machine hour rate?",o:["₹70 per hour","₹50 per hour","₹64.17 per hour"],a:0,why:"Total cost = 8,800 + 3,520 = ₹12,320. Divided by 176 effective hours = ₹70 per hour."},
+ {q:"Why is the rate divided by 176 hours and not 192 hours?",o:["The machine is paid for every scheduled hour","Set-up time is unproductive, so only effective hours are chargeable","192 hours is an ICAI rule"],a:1,why:"The rate is spread over productive or chargeable hours. Set-up hours are treated as idle in the normal assumption."}
+]}
+};
+(function mergeOH(){
+  try{
+    OH.tests.forEach(t=>{if(!TOPICS.some(x=>x.id===t.id))TOPICS.push({id:t.id,name:t.name,level:"Inter",subj:OHSUB,ch:OHCH,qs:t.qs})});
+    if(!DATA.Inter.cases.some(c=>c.id===OH.case.id)){DATA.Inter.cases.push(OH.case);CASE_TOPICS.i3=[OHSUB,"Machine hour rate","Effective hours and power cost"]}
+    OH.cards.forEach(c=>{if(!DATA.Inter.cards.some(x=>x.f===c.f))DATA.Inter.cards.push(c)});
+    OH.formulas.forEach(f=>{if(!FORM[OHSUB].some(x=>x[0]===f[0]))FORM[OHSUB].push(f)});
+  }catch(e){}
+})();
+const KWBANK=OH.kw;
+const bankKw=()=>D.level==="Inter"?KWBANK:[];
+function saveBank(i){
+  const k=bankKw()[i];if(!k)return;const L=myKw();
+  if(L.some(x=>x.w.toLowerCase()===k.w.toLowerCase())){toast("Already in your list");return}
+  L.unshift({id:nid(),w:k.w,m:k.m,src:"ChartedGyan notes: "+k.ch,t:Date.now()});ls.set(kwKey(),L);toast("Saved to your list ✓");refresh();
+}
+function noteHits(q){
+  const ws=q.toLowerCase().split(/\s+/).filter(w=>w.length>2);if(!ws.length||D.level!=="Inter")return [];
+  const sc=t=>{t=t.toLowerCase();return ws.filter(w=>t.includes(w)).length};
+  const hit=[];
+  KWBANK.forEach(k=>{const s=sc(k.w+" "+k.m);if(s)hit.push({s:s+(sc(k.w)?2:0),h:`<div class="card"><div class="tag">KEYWORD · ${esc(k.ch)}</div><b>${esc(k.w)}</b><p style="margin:6px 0 0;color:var(--text)">${esc(k.m)}</p></div>`})});
+  OH.formulas.forEach(f=>{const s=sc(f[0]+" "+f[1]+" "+(f[2]||""));if(s)hit.push({s:s+(sc(f[0])?2:0),h:`<div class="card"><div class="tag">FORMULA · ${esc(OHCH)}</div><b>${esc(f[0])}</b><div class="formula">${esc(f[1])}</div>${f[2]?`<small>${esc(f[2])}</small>`:""}</div>`})});
+  OH.cards.forEach(c=>{const s=sc(c.f+" "+c.b);if(s)hit.push({s,h:`<div class="card"><div class="tag">QUICK ANSWER · ${esc(OHCH)}</div><b>${esc(c.f)}</b><p style="margin:6px 0 0;color:var(--text)">${esc(c.b)}</p></div>`})});
+  return hit.sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.h);
+}
+
 initAuth();
 
 </script>
