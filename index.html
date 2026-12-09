@@ -760,6 +760,38 @@ body.sbc .sbs{display:none}
 .sbsub{display:flex;align-items:center;width:100%;margin:2px 0;padding:11px 14px;border-radius:10px;background:none;font-size:14.5px;font-weight:500;color:#374656;text-align:left}
 .sbsub:hover{background:#f0f6fb}
 .sbsub.on{background:#e8f0f9;color:#1f4163;font-weight:700}
+.zfx2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.zfpn{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
+.zfcard{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:none}
+.zfpn .zfcard{padding-bottom:10px}
+.zfh{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #ebf2f8;margin-bottom:6px}
+.zfh b{font-size:15px}.zflink{width:auto;margin:0;background:none;color:#1f4163;font-size:12.5px;font-weight:700;padding:4px 6px;border-radius:6px}
+.zfck{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:14px;cursor:pointer;color:var(--text);flex:1;min-width:0}
+.zfck input{width:16px;height:16px;margin:0;flex:none;accent-color:#1f4163}
+.zfck.sm{font-size:12.5px;padding:6px 2px;color:#52667a;align-items:flex-start}.zfck.sm input{margin-top:2px}
+.zfck.all{border-bottom:1px solid #ebf2f8;margin-bottom:2px}
+.zfsr{display:flex;align-items:center}
+.zfx{width:auto;margin:0;background:none;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;color:#52667a;flex:none}
+.zfx:hover{background:#f0f6fb}.zfx .zfa{font-size:18px;line-height:1;display:inline-block;transition:transform .15s}.zfx.zon .zfa{transform:rotate(90deg)}
+.zfx .zfn{font-size:11px;font-weight:700;background:#e8f0f9;color:#1f4163;border-radius:99px;padding:1px 7px}
+.zfch{margin:0 0 8px 8px;padding-left:12px;border-left:2px solid #e8f0f9}
+.zfsum{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.zfsum small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.zfgo{width:auto;margin:0;padding:10px 22px;border-radius:99px}.zfgo[disabled]{opacity:.45;cursor:not-allowed}
+.zfchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.zfchip{display:inline-flex;align-items:center;gap:8px;background:#e8f0f9;color:#1f4163;border-radius:99px;padding:6px 8px 6px 14px;font-size:13px;font-weight:600}
+.zfchip button{width:20px;height:20px;margin:0;padding:0;border-radius:50%;background:#fff;color:#1f4163;font-size:14px;line-height:1;text-align:center}
+.zfset{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;align-items:end;margin-bottom:14px;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 18px}
+.zfset label{font-size:12.5px;font-weight:700;color:#52667a;display:block}.zfset select{margin:6px 0 0;padding:10px}
+.zfset .shuf{grid-column:1/-1;font-weight:500;padding:0}
+@media(max-width:899px){.zfx2{grid-template-columns:1fr}.zfpn{position:static;max-height:none}.zfset{grid-template-columns:1fr}.zfsum{flex-wrap:wrap}}
+.sbtree{margin:2px 0 8px 14px;padding-left:6px;border-left:2px solid #dde9f4}
+.sbsub.sj{justify-content:space-between;font-size:12.5px;padding:7px 10px;margin:1px 0}
+.sbsub.sj .chv{font-style:normal;opacity:.6}
+.sbchs{margin:2px 0 6px 6px;padding-left:6px;border-left:2px solid #e8f0f9}
+.sbch{display:block;width:100%;margin:1px 0;padding:6px 9px;background:none;border-radius:8px;font-size:11.5px;line-height:1.3;font-weight:500;color:#52667a;text-align:left;white-space:normal}
+.sbch:hover{background:#f0f6fb}.sbch.on{background:#e8f0f9;color:#1f4163;font-weight:700}
+.pfil{display:flex;align-items:center;gap:10px;margin:0 0 14px}.pfil label{font-weight:700;font-size:13px;color:#52667a}.pfil select{flex:1;margin:0}
 .sbres{padding:4px 0}
 .sbres small{display:block;color:#8695a4;font-size:11px;letter-spacing:.08em;font-weight:700;margin:8px 12px 4px}
 .sbnone{color:#8695a4;font-size:13.5px;padding:10px 12px}
@@ -1230,7 +1262,7 @@ const pvBanner=()=>`<div class="pvb2 pvkeep"><span>👀 <b>Preview only.</b> But
 document.addEventListener("click",e=>{
   if(!LOCK)return;
   const el=e.target.closest("#dmain button,#dmain a,#dmain summary,#dmain .tile,#dmain .rowb");
-  if(el&&!el.closest(".pvkeep")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();toast("Preview only. Login to unlock this.")}
+  if(el&&!el.closest(".pvkeep,.back,.tile,.sbback")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();toast("Preview only. Login to unlock this.")}
 },true);
 function showLanding(){
   if(LOCK){LOCK=false;view("landing");return}
@@ -1524,16 +1556,17 @@ const dl=()=>DATA[D.level];
 const SAMPLE=`<span class="badge">SAMPLE</span>`;
 const tile=(ic,lb,v)=>`<button class="tile" onclick="show('${v}')"><span class="ic">${ic}</span><span>${lb}</span></button>`;
 const sh=t=>`<div class="sh">${t}</div>`;
-const TABS=[["home","Dashboard","🏠","Home"],["practice","Practice","📝","Practice"],["concept","Concept","💡","Concept"],["papers","PYQs/RTP/MTP","📜","Papers"],["analysis","Analysis","📊","Analysis"],["activity","Activity","📈","Activity"],["doubts","Doubts","🙋","Doubts"],["res","Free Resources","📚","Resources"],["community","Community","💬","Community"],["updates","Updates & reminders","🔔","Updates"]];
-const GRP={home:"home",doubts:"doubts",res:"res",practice:"practice",topics:"practice",ldr:"practice",notes:"concept",mocks:"practice",subjt:"practice",cases:"practice",abc:"concept",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",concept:"concept",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",papers:"papers",pyq:"papers",mtp:"papers",rtp:"papers",analysis:"analysis",activity:"activity",swot:"analysis",board:"home",updates:"updates",news:"updates",newupd:"updates",resp:"updates",notif:"notif",community:"community",thread:"community"};
-const PARENT={topics:"practice",ldr:"practice",notes:"concept",mocks:"practice",subjt:"practice",abc:"concept",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",cases:"practice",pyq:"papers",mtp:"papers",rtp:"papers",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",swot:"analysis",news:"updates",newupd:"updates",resp:"updates",thread:"community"};
-const PNAME={community:"Community",updates:"Updates & reminders",practice:"Practice",papers:"PYQs/RTP/MTP",concept:"Concept",analysis:"Analysis",home:"Dashboard"};
+const TABS=[["home","Dashboard","🏠","Home"],["practice","Practice","📝","Practice"],["concept","Concept","💡","Concept"],["revision","Revision","🔁","Revision"],["papers","PYQs/RTP/MTP","📜","Papers"],["analysis","Analysis","📊","Analysis"],["activity","Activity","📈","Activity"],["doubts","Doubts","🙋","Doubts"],["res","Free Resources","📚","Resources"],["community","Community","💬","Community"],["updates","Updates & reminders","🔔","Updates"]];
+const GRP={home:"home",doubts:"doubts",res:"res",practice:"practice",topics:"practice",objtest:"practice",revision:"revision",ldr:"revision",notes:"concept",mocks:"revision",subjt:"revision",cases:"practice",abc:"analysis",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",concept:"concept",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",papers:"papers",pyq:"papers",mtp:"papers",rtp:"papers",analysis:"analysis",activity:"activity",swot:"analysis",board:"home",updates:"updates",news:"updates",newupd:"updates",resp:"updates",notif:"notif",community:"community",thread:"community"};
+const PARENT={topics:"practice",objtest:"practice",ldr:"revision",notes:"concept",mocks:"revision",subjt:"revision",abc:"analysis",pattempt:"papers",pexplore:"papers",pweight:"papers",ppdf:"papers",cases:"practice",pyq:"papers",mtp:"papers",rtp:"papers",flash:"concept",kw:"concept",fm:"concept",kotd:"concept",calci:"concept",syllabus:"analysis",swot:"analysis",news:"updates",newupd:"updates",resp:"updates",thread:"community"};
+const PNAME={community:"Community",updates:"Updates & reminders",practice:"Practice",papers:"PYQs/RTP/MTP",concept:"Concept",revision:"Revision",analysis:"Analysis",home:"Dashboard"};
 const MOBP={activity:"analysis",doubts:"analysis",res:"analysis",updates:"analysis",community:"analysis"};
 const BK=()=>{const p=PARENT[D.view]||(innerWidth<900&&MOBP[D.view])||"home";return `<button class="back" onclick="show('${p}')">← ${PNAME[p]}</button>`};
 const activeTab=()=>GRP[D.view==="run"&&R?R.back:D.view]||"home";
 function nameOf(id){
   if(id.startsWith("case:")){const c=[...DATA.Foundation.cases,...DATA.Inter.cases].find(c=>c.id===id.slice(5));return c?"Case: "+c.title:id}
   if(id.startsWith("kw:"))return "Keyword practice";
+  if(id.startsWith("obj:"))return "Objective test";
   const k=id.split(":")[0];if(PTITLE[k])return PTITLE[k]+" (sample)";
   const t=TOPICS.find(t=>t.id===id);return t?t.name:id;
 }
@@ -1557,13 +1590,14 @@ const IC={
  fwd:'<path d="M9 5l7 7-7 7"/>'
 };
 const svg=(n,cls)=>`<svg class="ico ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const SBMAIN=[["home","Dashboard","🏠"],["practice","Practice","📝"],["concept","Concept","💡"],["papers","PYQs/RTP/MTP","📜"],["analysis","Analysis","📈"],["community","Community","💬"]];
-const SIDEKIDS={practice:[["📝","Chapter Tests","topics"],["🧩","LDR Questions","ldr"],["🎯","Mocks","mocks"],["📚","Subject Tests","subjt"],["📅","Daily Case Studies","cases"]],
- concept:[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"],["🅰️","ABC Analysis","abc"]],
+const SBMAIN=[["home","Dashboard","🏠"],["practice","Practice","📝"],["concept","Concept","💡"],["revision","Revision","🔁"],["papers","PYQs/RTP/MTP","📜"],["analysis","Analysis","📈"],["community","Community","💬"]];
+const SIDEKIDS={practice:[["🎯","Objective Test","objtest"],["📝","Chapter-wise Practice","topics"],["📅","Daily Case Studies","cases"]],
+ revision:[["🎯","Mocks","mocks"],["🧩","LDR Questions","ldr"],["📚","Subject Tests","subjt"]],
+ concept:[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"]],
  papers:[["📝","Attempt","pattempt"],["🔎","Explore","pexplore"],["📊","Weightage","pweight"],["📄","PDF","ppdf"]],
- analysis:[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"]]};
-const SBFIND=[["Dashboard","home"],["Chapter Tests","topics"],["Mocks","mocks"],["Subject Tests","subjt"],["Daily Case Studies","cases"],["Formulas","fm"],["Handwritten Notes","notes"],["LDR Questions","ldr"],["Calci Tricks","calci"],["ABC Analysis","abc"],["Flashcards","flash"],["Keyword List","kw"],["Attempt papers","pattempt"],["Explore papers","pexplore"],["Weightage","pweight"],["PDF papers","ppdf"],["Syllabus Completion","syllabus"],["SWOT Analysis","swot"],["Activity","activity"],["Doubts","doubts"],["Free Resources","res"],["Community","community"],["Updates & reminders","updates"],["Notifications","notif"],["Leaderboard","board"]];
-const sbSec=v=>{const a=GRP[v==="run"&&R?R.back:v]||"home";return SIDEKIDS[a]&&["practice","concept","papers","analysis"].includes(a)?a:null};
+ analysis:[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"],["🅰️","ABC Analysis","abc"]]};
+const SBFIND=[["Dashboard","home"],["Practice","practice"],["Objective Test","objtest"],["Chapter-wise Practice","topics"],["Revision","revision"],["Mocks","mocks"],["Subject Tests","subjt"],["Daily Case Studies","cases"],["Formulas","fm"],["Handwritten Notes","notes"],["LDR Questions","ldr"],["Calci Tricks","calci"],["ABC Analysis","abc"],["Flashcards","flash"],["Keyword List","kw"],["Attempt papers","pattempt"],["Explore papers","pexplore"],["Weightage","pweight"],["PDF papers","ppdf"],["Syllabus Completion","syllabus"],["SWOT Analysis","swot"],["Activity","activity"],["Doubts","doubts"],["Free Resources","res"],["Community","community"],["Updates & reminders","updates"],["Notifications","notif"],["Leaderboard","board"]];
+const sbSec=v=>{const a=GRP[v==="run"&&R?R.back:v]||"home";return SIDEKIDS[a]&&["practice","concept","revision","papers","analysis"].includes(a)?a:null};
 function sbClick(k){
   const kids=SIDEKIDS[k];
   if(kids&&!document.body.classList.contains("sbc")){D.sbm=k;renderSide();return}
@@ -1602,7 +1636,7 @@ function renderSide(){
      +`<div class="sbf">${PROFILE?`<button class="sbu" onclick="toggleProfile(event,1)" aria-label="View profile"><span class="av">${esc(initial())}</span><div class="sbx"><b>@${esc(PROFILE.username||"")}</b><small>${esc(PROFILE.plan||"Basic")} plan</small></div></button>`:`<button class="ni" onclick="showAuth()"><em>Login</em></button>`}</div>`;
   }catch(e){}
   const mact=({activity:"analysis",doubts:"analysis",res:"analysis",updates:"analysis",notif:"analysis",news:"analysis",newupd:"analysis",resp:"analysis",community:"analysis",thread:"analysis" })[act]||act;
-  $("tnav").innerHTML=TABS.slice(0,5).map(t=>`<button class="${t[0]===mact?"on":""}" onclick="show('${t[0]}')"><i>${t[2]}</i><span class="lg">${t[1]}</span><span class="sm">${t[3]}</span></button>`).join("");
+  $("tnav").innerHTML=TABS.slice(0,6).map(t=>`<button class="${t[0]===mact?"on":""}" onclick="show('${t[0]}')"><i>${t[2]}</i><span class="lg">${t[1]}</span><span class="sm">${t[3]}</span></button>`).join("");
 }
 
 const BIRD=[["📝","Practise","Sharpen skills topic by topic","practice"],["📜","Exam papers","Attempt with a real timer","papers"],["💡","Concepts & games","Revise ideas, fast","concept"],["📈","Progress & support","Know exactly where you stand","prog"],["💬","Community","Ask, answer, discuss","commz"],["🔔","Updates & reminders","Stay in the loop","updates"],["⏱","Focus time","Your hours, goal and streak","focus"]];
@@ -1637,7 +1671,7 @@ function show(v,x,nopush){
 }
 function refresh(top){
   timers.forEach(clearTimeout);timers=[];
-  dmain.classList.toggle("wide",D.view==="home");
+  dmain.classList.toggle("wide",D.view==="home"||D.view==="objtest"||D.view==="topics");
   dmain.innerHTML=(LOCK?pvBanner():"")+V[D.view]();
   if(top)window.scrollTo(0,0);
   if(D.view==="run")afterRun();
@@ -1804,8 +1838,9 @@ function casesBody(){
   return `<p class="lead">Read a short real-life situation, then answer questions on it. ${SAMPLE} Real case studies are added when the data is ready.</p>`
   +dl().cases.map(c=>`<div class="card"><div class="tag">${c.tag}</div><h2>${c.title}</h2><p>${c.qs.length} questions</p><button class="go" onclick="openCase('${c.id}')">Attempt →</button></div>`).join("");
 }
-function vPractice(){return hub("Practice","Make every chapter pakka.",[["📝","Chapter Tests","topics"],["🧩","LDR Questions","ldr"],["🎯","Mocks","mocks"],["📚","Subject Tests","subjt"],["📅","Daily Case Studies","cases"]])}
-function vTopics(){return `${BK()}<h1 class="dh">Chapter Tests</h1>${topicsBody()}`}
+function vPractice(){return hub("Practice","Make every chapter pakka.",[["🎯","Objective Test","objtest"],["📝","Chapter-wise Practice","topics"],["📅","Daily Case Studies","cases"]])}
+function vRevision(){return hub("Revision","Full-length practice before the exam.",[["🎯","Mocks","mocks"],["🧩","LDR Questions","ldr"],["📚","Subject Tests","subjt"]])}
+function vTopics(){return `${BK()}<h1 class="dh">Chapter-wise Practice</h1><p class="lead">Filter by subject and chapter, then practise topic by topic.</p>${topicsBody()}`}
 const CASE_TOPICS={f1:["Accounting","Capital & credit purchase","Profit on sale"],f2:["Quantitative Aptitude","Simple interest","Compound interest"],i1:["Strategic Management","Porter’s Five Forces","Substitutes & supplier power"],i2:["Cost & Management Accounting","Standard costing","Material price variance"]};
 const caseTopics=c=>CASE_TOPICS[c.id]||[c.tag];
 const tchips=(a,cls)=>`<div class="tpc ${cls||""}">${a.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`;
@@ -1824,10 +1859,10 @@ function vCases(){
    <button class="go" onclick="openCase('${t.id}')">${done?"Review today’s case":"Start today’s case"} →</button></div>
   ${sh("YESTERDAY")}${row(1)}${sh("EARLIER THIS WEEK")}${[2,3,4,5,6].map(row).join("")}`;
 }
-const hub=(t,l,a)=>`<h1 class="dh">${t}</h1><p class="lead">${l}</p><div class="grid">${a.map(x=>tile(x[0],x[1],x[2])).join("")}</div>`;
-const vConcept=()=>hub("Concept","Revise ideas in one go.",[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"],["🅰️","ABC Analysis","abc"]]);
+const hub=(t,l,a)=>`${BK()}<h1 class="dh">${t}</h1><p class="lead">${l}</p><div class="grid">${a.map(x=>tile(x[0],x[1],x[2])).join("")}</div>`;
+const vConcept=()=>hub("Concept","Revise ideas in one go.",[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"]]);
 const vPapersHub=()=>hub("PYQs / RTP / MTP","Attempt, explore and download papers.",[["📝","Attempt","pattempt"],["🔎","Explore","pexplore"],["📊","Weightage","pweight"],["📄","PDF","ppdf"]]);
-const vAnalysis=()=>hub("Analysis","See how you are doing and where to improve.",[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"],["💬","Community","community"]])
+const vAnalysis=()=>hub("Analysis","See how you are doing and where to improve.",[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"],["🅰️","ABC Analysis","abc"],["💬","Community","community"]])
 function openCase(id,old){const c=dl().cases.find(c=>c.id===id);startRun({id:"case:"+id,title:c.title,story:c.story,qs:c.qs,back:"cases",backLabel:"Daily Case Studies",old:!!old})}
 
 // ----- papers -----
@@ -2083,14 +2118,75 @@ function vAbc(){
   ${rows.map(r=>{cum+=r[1];return `<tr><td>${r[0]}</td><td>${r[1].toLocaleString("en-IN")}</td><td>${Math.round(cum*100/tt)}%</td><td><span class="abcc ${r[2]}">${r[2]}</span></td></tr>`}).join("")}</tbody></table></div>
   <div class="card"><b>Steps</b><p style="margin:8px 0 0;color:var(--text)">1) Find annual usage value of each item. 2) Sort from highest to lowest. 3) Work out the cumulative percentage. 4) Mark the top group as A, the next as B and the rest as C.</p></div>`;
 }
-function openPaper(kind,l){startRun({id:kind+":"+(D.level+l+D.psub).replace(/\s/g,""),title:`${PTITLE[kind]} · ${l} · ${subs()[Math.min(D.psub||0,subs().length-1)]}`,qs:PQS[D.level],mode:"paper",back:kind,backLabel:PTITLE[kind]})}
+function openPaper(kind,l){startRun({id:kind+":"+(D.level+l+D.psub).replace(/\s/g,""),title:`${PTITLE[kind]} · ${l} · ${subs()[Math.min(D.psub||0,subs().length-1)]}`,qs:PQS[D.level],mode:"paper",sample:true,back:kind,backLabel:PTITLE[kind]})}
 
 // ----- topic tests -----
+const chList=sj=>((SYLL[D.level]||{})[sj]||[]).map(c=>c.ch);
+const chKey=s=>String(s||"").toLowerCase().replace(/^chapter\s*\d+\s*[:.\-–]?\s*/,"").replace(/[^a-z0-9]+/g," ").trim();
+function fSel(){const S=subs(),i=Math.min(D.ptab||0,S.length-1),sj=S[i],L=chList(sj),j=(D.pch!=null&&D.pch>=0&&D.pch<L.length)?D.pch:-1;return{S,i,sj,L,j,ch:j>=0?L[j]:""}}
+function setF(i,j){D.ptab=i;D.pch=j;refresh();renderSide()}
+function setSubj(i){setF(i,-1)}
+function filterBar(){
+  const f=fSel();
+  return `<div class="ptabs">${f.S.map((x,i)=>`<button class="pvkeep ${i===f.i?"on":""}" onclick="setSubj(${i})">${esc(x)}</button>`).join("")}</div>`
+  +`<div class="pfil"><label>Chapter</label><select class="inp pvkeep" onchange="setF(${f.i},+this.value)" aria-label="Filter by chapter"><option value="-1">All chapters</option>${f.L.map((c,k)=>`<option value="${k}" ${k===f.j?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`;
+}
+function sbTree(){
+  const f=fSel();
+  return `<div class="sbtree">`+f.S.map((x,i)=>`<button class="sbsub sj ${i===f.i?"on":""}" onclick="setSubj(${i})">${esc(x)}<b class="chv">${i===f.i?"⌄":"›"}</b></button>`+(i===f.i?`<div class="sbchs"><button class="sbch ${f.j<0?"on":""}" onclick="setF(${i},-1)">All chapters</button>${f.L.map((c,k)=>`<button class="sbch ${k===f.j?"on":""}" onclick="setF(${i},${k})">${esc(c)}</button>`).join("")}</div>`:"")).join("")+`</div>`;
+}
+function oSel(){D.osel=D.osel||{};return D.osel}
+function oCount(){const S=subs(),s=oSel();return S.reduce((n,sj)=>n+(s[sj]||[]).length,0)}
+function oTogSubj(i){const sj=subs()[i],L=chList(sj),s=oSel();s[sj]=(L.length&&(s[sj]||[]).length===L.length)?[]:L.map((_,k)=>k);D.oopen=D.oopen||{};if(s[sj].length)D.oopen[sj]=true;refresh()}
+function oTogCh(i,k){const sj=subs()[i],s=oSel(),a=s[sj]||[];s[sj]=a.includes(k)?a.filter(x=>x!==k):[...a,k].sort((x,y)=>x-y);refresh()}
+function oAll(){const s=oSel(),S=subs(),all=S.every(sj=>chList(sj).length&&(s[sj]||[]).length===chList(sj).length);S.forEach(sj=>{s[sj]=all?[]:chList(sj).map((_,k)=>k)});refresh()}
+function oOpen(i){const sj=subs()[i];D.oopen=D.oopen||{};D.oopen[sj]=!D.oopen[sj];refresh()}
+function oClear(){D.osel={};refresh()}
+function oDrop(i){oSel()[subs()[i]]=[];refresh()}
+function filterPanel(){
+  const S=subs(),s=oSel(),open=D.oopen||{};
+  const allOn=S.every(sj=>chList(sj).length&&(s[sj]||[]).length===chList(sj).length);
+  return `<div class="zfpn"><div class="zfcard"><div class="zfh"><b>Subjects</b>${oCount()?`<button class="zflink pvkeep" onclick="oClear()">Clear all</button>`:""}</div>
+  <label class="zfck all"><input type="checkbox" ${allOn?"checked":""} onchange="oAll()"><span>Select all</span></label>
+  ${S.map((sj,i)=>{const L=chList(sj),a=s[sj]||[],full=L.length&&a.length===L.length;
+   return `<div class="zfsj"><div class="zfsr"><label class="zfck"><input type="checkbox" ${full?"checked":""} onchange="oTogSubj(${i})"><span>${esc(sj)}</span></label><button class="zfx pvkeep ${open[sj]?"zon":""}" onclick="oOpen(${i})" aria-label="Show chapters of ${esc(sj)}">${a.length?`<span class="zfn">${a.length}</span>`:""}<span class="zfa">›</span></button></div>${open[sj]?`<div class="zfch">${L.length?L.map((c,k)=>`<label class="zfck sm"><input type="checkbox" ${a.includes(k)?"checked":""} onchange="oTogCh(${i},${k})"><span>${esc(c)}</span></label>`).join(""):`<small>Chapters coming soon</small>`}</div>`:""}</div>`}).join("")}</div></div>`;
+}
+function selChips(){
+  const S=subs(),s=oSel(),c=S.map((sj,i)=>({sj,i,n:(s[sj]||[]).length,all:chList(sj).length})).filter(x=>x.n);
+  return c.length?`<div class="zfchips">${c.map(x=>`<span class="zfchip">${esc(x.sj)} · ${x.n===x.all?"all chapters":x.n+" chapter"+(x.n>1?"s":"")}<button class="pvkeep" onclick="oDrop(${x.i})" aria-label="Remove ${esc(x.sj)}">×</button></span>`).join("")}</div>`:"";
+}
+function chOk(t){
+  const S=subs(),s=oSel();if(!oCount())return S.includes(t.subj);
+  const sel=s[t.subj]||[];if(!sel.length)return false;const L=chList(t.subj);
+  if(!t.ch)return sel.length===L.length;
+  return sel.some(k=>chKey(L[k])===chKey(t.ch));
+}
+function oPool(){const out=[];TOPICS.filter(t=>t.level===D.level&&t.ch&&oCount()&&chOk(t)).forEach(t=>t.qs.forEach(q=>out.push(q)));return out}
+function oSet(k,v){D[k]=v}
+function startObj(){
+  let q=oPool();if(!q.length)return;
+  if(D.oshuf!==false)q=q.slice().sort(()=>Math.random()-.5);
+  const n=D.oq==="all"?q.length:Math.min(+D.oq||10,q.length);
+  startRun({id:"obj:"+Date.now(),title:"Objective test",qs:q.slice(0,n),mode:D.omode==="paper"?"paper":undefined,back:"objtest",backLabel:"Objective Test"});
+}
+function vObjMain(){
+  const pool=oPool(),n=oCount(),none=!n;
+  const opt=(v,l,cur)=>`<option value="${v}" ${String(cur)===String(v)?"selected":""}>${l}</option>`;
+  const set=`<div class="zfset">
+   <label>Questions<select class="inp pvkeep" onchange="oSet('oq',this.value)">${[5,10,20,"all"].map(v=>opt(v,v==="all"?"All available":v,D.oq||10)).join("")}</select></label>
+   <label>Mode<select class="inp pvkeep" onchange="oSet('omode',this.value)">${opt("quiz","Practice · instant feedback",D.omode||"quiz")}${opt("paper","Exam · timed, review at end",D.omode)}</select></label>
+   <label class="zfck sm shuf"><input type="checkbox" ${D.oshuf!==false?"checked":""} onchange="oSet('oshuf',this.checked)"><span>Shuffle questions</span></label></div>`;
+  return `<section class="zfmain"><div class="zfcard zfsum"><div><b>${none?"Build your test":pool.length+" question"+(pool.length===1?"":"s")+" match"+(pool.length===1?"es":"")}</b><small>${none?"Tick subjects or chapters on the left.":"From your "+n+" selected chapter"+(n>1?"s":"")+"."}</small></div><button class="go zfgo" ${pool.length?"":"disabled"} onclick="startObj()">Start test →</button></div>
+  ${selChips()}${none?"":set}
+  ${none?emptyBox("🎯","Nothing selected yet","Pick one or more subjects, or open a subject to choose chapters.")
+   :pool.length?`<div class="zfcard"><b>Ready</b><p style="margin:6px 0 0;color:var(--mute);font-size:13.5px">Your test will use up to ${D.oq==="all"?pool.length:Math.min(+D.oq||10,pool.length)} of ${pool.length} available questions.</p></div>`
+   :emptyBox("⏳","Coming soon","Questions for this selection are being prepared. Try another chapter.")}</section>`;
+}
+const vObjTest=()=>`${BK()}<h1 class="dh">Objective Test</h1><p class="lead">Choose subjects and chapters, then start a test.</p><div class="zfx2">${filterPanel()}${vObjMain()}</div>`;
 function topicsBody(){
-  const L=TOPICS.filter(t=>t.level===D.level),S=subs(),f=Math.min(D.ptab||0,S.length-1),sj=S[f],ts=L.filter(t=>t.subj===sj);
-  const dots=n=>`<span class="lvd">${[1,2,3,4].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
-  return `<div class="ptabs">${S.map((x,i)=>`<button class="${i===f?"on":""}" onclick="D.ptab=${i};refresh()">${esc(x)}</button>`).join("")}</div>`
-  +`<div class="tlist"><div class="tlh">${esc(sj)}</div>`+(ts.length?ts.map(t=>`<div class="trow"><div class="tn"><b>${t.name}</b><small>${t.qs.length} question${t.qs.length>1?"s":""}${t.qs.some(q=>q.scene)?" · animated answer":""}</small></div>${dots(1)}<button class="pbtn" onclick="openTopic('${t.id}')">Practice</button></div>`).join(""):`<div class="trow"><div class="tn"><small>Topics coming soon.</small></div></div>`)+`</div>`;
+  const ts=TOPICS.filter(t=>t.level===D.level&&chOk(t)),n=oCount();
+  const rows=ts.length?ts.map(t=>`<div class="trow"><div class="tn"><b>${t.name}</b><small>${esc(t.subj)}${t.ch?" · "+esc(t.ch):""} · ${t.qs.length} question${t.qs.length>1?"s":""}${t.qs.some(q=>q.scene)?" · animated answer":""}</small></div><button class="pbtn" onclick="openTopic('${t.id}')">Practice</button></div>`).join(""):`<div class="trow"><div class="tn"><small>Coming soon for this selection.</small></div></div>`;
+  return `<div class="zfx2">${filterPanel()}<section class="zfmain"><div class="zfcard zfsum"><div><b>${n?"Filtered tests":"All tests"}</b><small>${n?"Showing tests for your "+n+" selected chapter"+(n>1?"s":"")+".":"Tick subjects or chapters on the left to narrow this list."}</small></div></div>${selChips()}<div class="tlist">${rows}</div></section></div>`;
 }
 function openTopic(id){const t=TOPICS.find(t=>t.id===id);startRun({id:t.id,title:t.name,qs:t.qs,back:"topics",backLabel:"Topic Tests"})}
 
@@ -2114,7 +2210,7 @@ function qa(k){R.picked=k;if(k===R.qs[R.i].a)R.score++;refresh()}
 function qn(){if(R.i===R.qs.length-1)return finishRun();R.i++;R.picked=null;refresh(true)}
 function vPaper(){
   const q=R.qs[R.i],sel=R.ans[R.i];
-  return `<button class="back" onclick="leaveRun()">← ${esc(R.backLabel)}</button><div class="tag">${esc(R.title)} ${SAMPLE}</div>
+  return `<button class="back" onclick="leaveRun()">← ${esc(R.backLabel)}</button><div class="tag">${esc(R.title)} ${R.sample?SAMPLE:""}</div>
   <div class="card"><div class="row3"><b>Question ${R.i+1} of ${R.qs.length}</b><span id="clk">⏱ 00:00</span></div>
   <div class="pal">${R.qs.map((_,k)=>`<button class="${R.ans[k]!=null?"dn":""} ${k===R.i?"cur":""}" onclick="pj(${k})">${k+1}</button>`).join("")}</div>
   <h2>${q.q}</h2>${q.o.map((o,k)=>`<button class="${sel===k?"sel":""}" onclick="pa(${k})">${A(k)}. ${o}</button>`).join("")}
@@ -2585,7 +2681,7 @@ function doRepost(){
 
 function previewAt(v){showPreview();show(v)}
 
-const V={ldr:vLdr,notes:vNotes,pattempt:vPAttempt,pexplore:vPExplore,pweight:vPWeight,ppdf:vPPdf,mocks:vMocks,subjt:vSubjT,abc:vAbc,community:vCommunity,thread:vThread,updates:vUpdates,news:vNews,newupd:vNewUpd,resp:vResp,notif:vNotif,home:vHome,practice:vPractice,topics:vTopics,cases:vCases,calci:vCalci,syllabus:vSyllabus,concept:vConcept,papers:vPapersHub,analysis:vAnalysis,pyq:()=>{D.pk="pyq";return vPAttempt()},mtp:()=>{D.pk="mtp";return vPAttempt()},rtp:()=>{D.pk="rtp";return vPAttempt()},run:vRun,flash:vFlash,kw:vKw,fm:vFm,doubts:vDoubts,activity:vActivity,swot:vSwot,res:vRes,kotd:()=>vKotd(false),board:vBoard};
+const V={revision:vRevision,objtest:vObjTest,ldr:vLdr,notes:vNotes,pattempt:vPAttempt,pexplore:vPExplore,pweight:vPWeight,ppdf:vPPdf,mocks:vMocks,subjt:vSubjT,abc:vAbc,community:vCommunity,thread:vThread,updates:vUpdates,news:vNews,newupd:vNewUpd,resp:vResp,notif:vNotif,home:vHome,practice:vPractice,topics:vTopics,cases:vCases,calci:vCalci,syllabus:vSyllabus,concept:vConcept,papers:vPapersHub,analysis:vAnalysis,pyq:()=>{D.pk="pyq";return vPAttempt()},mtp:()=>{D.pk="mtp";return vPAttempt()},rtp:()=>{D.pk="rtp";return vPAttempt()},run:vRun,flash:vFlash,kw:vKw,fm:vFm,doubts:vDoubts,activity:vActivity,swot:vSwot,res:vRes,kotd:()=>vKotd(false),board:vBoard};
 
 // ----- database -----
 async function saveAttempt(){
