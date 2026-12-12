@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4163">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ChartedArena">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ChartedArena – CA prep made easy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -760,7 +767,11 @@ body.sbc .sbs{display:none}
 .sbsub{display:flex;align-items:center;width:100%;margin:2px 0;padding:11px 14px;border-radius:10px;background:none;font-size:14.5px;font-weight:500;color:#374656;text-align:left}
 .sbsub:hover{background:#f0f6fb}
 .sbsub.on{background:#e8f0f9;color:#1f4163;font-weight:700}
-.zfx2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.zfx2{display:block}.zfx2>.zfpn{margin-bottom:14px}
+.zfside .zfcard{margin:0 0 12px;padding:14px 16px 8px}.zfhint{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a8c9c;margin:10px 4px 8px}
+.pcard{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-bottom:16px}.pcard h2{margin:0 0 6px;font-size:18px}
+.pty{padding:12px 0;border-top:1px solid #ebf2f8}.ptn b{font-size:14.5px}.ptn small{display:block;color:var(--mute);font-size:12.5px;margin:2px 0 8px}.pnone{margin:0;color:var(--mute);font-size:13px}
+@media(min-width:900px){body.indash.sbw:not(.sbc){--sw:300px}.inpg{display:none}}
 .zfpn{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
 .zfcard{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:none}
 .zfpn .zfcard{padding-bottom:10px}
@@ -784,7 +795,7 @@ body.sbc .sbs{display:none}
 .zfset{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;align-items:end;margin-bottom:14px;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 18px}
 .zfset label{font-size:12.5px;font-weight:700;color:#52667a;display:block}.zfset select{margin:6px 0 0;padding:10px}
 .zfset .shuf{grid-column:1/-1;font-weight:500;padding:0}
-@media(max-width:899px){.zfx2{grid-template-columns:1fr}.zfpn{position:static;max-height:none}.zfset{grid-template-columns:1fr}.zfsum{flex-wrap:wrap}}
+@media(max-width:899px){.zfpn{position:static;max-height:none}.zfset{grid-template-columns:1fr}.zfsum{flex-wrap:wrap}}
 .sbtree{margin:2px 0 8px 14px;padding-left:6px;border-left:2px solid #dde9f4}
 .sbsub.sj{justify-content:space-between;font-size:12.5px;padding:7px 10px;margin:1px 0}
 .sbsub.sj .chv{font-style:normal;opacity:.6}
@@ -842,7 +853,7 @@ body.sbc .sbsub i{width:auto}
 
 /* ---- landing v3 ---- */
 .fx{padding:56px 20px}
-.fx .in{max-width:1080px;margin:0 auto;display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+.fx>.in{max-width:1080px;margin:0 auto;display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
 .fx .lab{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1f4163}
 .fx h2{font-size:30px;line-height:1.15;margin:8px 0 12px;color:#111d29}
 .fx .hl{background:linear-gradient(90deg,#1f4163,#2c5b8a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -894,9 +905,9 @@ body.sbc .sbsub i{width:auto}
 .cbtn .go{width:auto;padding:14px 28px;margin:0;background:#fff;color:#1f4163}
 @media (min-width:900px){
  .fx{padding:84px 32px}
- .fx .in{grid-template-columns:1fr 1fr;gap:56px}
- .fx .in.rev .tx{order:2}
- .fx .in.col{grid-template-columns:1fr;max-width:960px}
+ .fx>.in{grid-template-columns:1fr 1fr;gap:56px}
+ .fx>.in.rev>.tx{order:2}
+ .fx>.in.col{grid-template-columns:1fr;max-width:960px}
  .fx h2{font-size:38px}
  .stg{grid-template-columns:repeat(3,1fr);margin-top:8px}
 }
@@ -994,6 +1005,58 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
 .dfx{margin:12px 0 0;font-size:12.5px;color:#d0e0ef;position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.dfn,.dfl{animation:none}}
 
+
+/* ---- landing v23: light, a different colour story for every slide ---- */
+.fx{position:relative;overflow:hidden}
+.fx::before,.fx::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(2px)}
+.fx::before{width:340px;height:340px;right:-110px;top:-120px;background:radial-gradient(circle,var(--a3) 0%,transparent 68%);opacity:.22}
+.fx::after{width:260px;height:260px;left:-90px;bottom:-110px;background:radial-gradient(circle,var(--a) 0%,transparent 70%);opacity:.14}
+.fx>.in{position:relative;z-index:1}
+.fx .lab{color:var(--a)}
+.fx .lab[data-n]::before{content:attr(data-n);display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:2px 8px;margin-right:9px;font-size:12px;letter-spacing:.02em;vertical-align:1px}
+.fx .hl{background:linear-gradient(90deg,var(--a),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx .ticks li::before{background:var(--soft);color:var(--a)}
+.fx .tx>.go{background:linear-gradient(135deg,var(--a),var(--a3));color:#fff;box-shadow:0 8px 20px var(--glow)}
+.fx .vcard{border:1px solid var(--line);border-top:4px solid var(--a);box-shadow:0 18px 44px var(--glow)}
+.fx .vtabs span{background:var(--soft);color:var(--a)}.fx .vtabs span.on{background:var(--a);color:#fff}
+.fx .vpill{background:var(--soft);color:var(--a)}
+.fx .vfc{background:linear-gradient(135deg,var(--soft),#fff)}.fx .vfc i{color:var(--a);box-shadow:0 0 0 1.5px var(--line) inset}
+.fx .vsch span,.fx .vpdf span{background:var(--soft);color:var(--a)}
+.fx .vsel mark{background:var(--soft)}.fx .vex{background:var(--soft2)}
+.fx .vpg b{color:var(--a)}.fx .vpg u{background:linear-gradient(90deg,var(--a),var(--a3))}.fx .vpg i{background:var(--soft)}
+.fx .wb i{background:var(--soft)}.fx .wh{background:var(--soft2)}
+.fx .vpop .go{background:var(--a);color:#fff}
+.fx .cpm h4{color:#1d2b3a}
+.f2{--a:#0d8a6c;--a3:#2fbf9a;--soft:#d5f3e8;--soft2:#eefaf5;--line:#c4ebdb;--glow:rgba(13,138,108,.18);background:linear-gradient(165deg,#f1fcf7 0%,#dcf5ea 100%)}
+.f3{--a:#c2590a;--a3:#f2994a;--soft:#ffe6cc;--soft2:#fff6ec;--line:#ffd7b0;--glow:rgba(194,89,10,.16);background:linear-gradient(165deg,#fff9f1 0%,#ffe8d0 100%)}
+.f4{--a:#1a6db5;--a3:#43a5ee;--soft:#d6eaff;--soft2:#eff7ff;--line:#c4dffa;--glow:rgba(26,109,181,.17);background:linear-gradient(165deg,#f1f8ff 0%,#d9ecff 100%)}
+.f5{--a:#c23468;--a3:#f0719d;--soft:#ffdde9;--soft2:#fff3f7;--line:#ffcade;--glow:rgba(194,52,104,.16);background:linear-gradient(165deg,#fff4f8 0%,#ffdfeb 100%)}
+.f6{--a:#4f870e;--a3:#8fc83d;--soft:#e2f3c4;--soft2:#f6fbea;--line:#d3eaab;--glow:rgba(79,135,14,.16);background:linear-gradient(165deg,#f8fcee 0%,#e6f4c9 100%)}
+.fcta{background:linear-gradient(135deg,#fff4d8 0%,#ffe4d6 48%,#fbdcea 100%)!important;--a:#1f4163;--a3:#2c5b8a}
+.fcta::before{background:radial-gradient(circle,#ffc94d 0%,transparent 68%);opacity:.35}.fcta::after{background:radial-gradient(circle,#f58cb0 0%,transparent 70%);opacity:.25}
+.fcta h2{color:#1b2a3a}.fcta p{color:#4d5f72}
+.fcta .cbtn .go{background:#1f4163;color:#fff;box-shadow:0 10px 24px rgba(31,65,99,.25)}.fcta .cbtn .go+.go{background:#fff;color:#1f4163;box-shadow:0 10px 24px rgba(31,65,99,.12)}
+.faq{background:linear-gradient(180deg,#eaf6f8 0%,#f7fcfd 100%)}
+.faq .lab{color:#0e7c8c!important}
+.faq details{border:1px solid #cfe8ee;border-left:5px solid #35b3c4;box-shadow:0 4px 14px rgba(14,124,140,.08)}
+.faq details[open]{border-left-color:#0e7c8c;box-shadow:0 10px 26px rgba(14,124,140,.16)}
+.faq summary::after{border-color:#0e7c8c}
+.contact{background:linear-gradient(180deg,#e7efff 0%,#f6f9ff 100%)}
+.contact .lab{color:#3552c9}
+.contact .cts button{background:#fff;border:1px solid #d3defa;box-shadow:0 8px 22px rgba(53,82,201,.1)}
+.vsw div{position:static!important;inset:auto!important;transform:none!important;animation:none!important;width:auto!important;height:auto!important}
+.zfsb{flex:1;width:auto;margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:9px;background:none;font-size:14px;font-weight:500;color:var(--text);text-align:left;min-width:0}
+.zfsb:hover{background:#f0f6fb}.zfsb.part{font-weight:600;color:#1f4163}.zfsb.on{background:#e8f0f9;color:#1f4163;font-weight:700}.zfok{color:#1f4163;font-size:13px}
+@media(max-width:899px){.pvb2{display:none!important}}
+/* install sheet */
+#pwa{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2000;background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(14,29,44,.35),0 0 0 1px #dbe5f0;padding:18px 18px 16px;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:460px;margin:0 auto}
+#pwa.show{transform:none}
+#pwa .ph{display:flex;gap:12px;align-items:center}#pwa .pi{width:48px;height:48px;border-radius:12px;border:1px solid #e3ecf5;background:#fff;flex:none;object-fit:contain;padding:4px}
+#pwa b.pt{display:block;font-size:16.5px;color:#122233}#pwa p{margin:10px 0 0;color:#465a6e;font-size:14px;line-height:1.5}
+#pwa .pb{display:flex;gap:10px;margin-top:14px}#pwa .pb button{margin:0;width:auto;flex:1;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14.5px}
+#pwa .pb .go{background:linear-gradient(135deg,#1f4163,#2c5b8a);color:#fff}#pwa .pb .no{background:#eef3f8;color:#44586c}
+#pwa .px{position:absolute;right:10px;top:8px;width:30px;height:30px;margin:0;padding:0;border-radius:50%;background:none;color:#8695a4;font-size:20px;line-height:1}
+#pwa ol{margin:10px 0 0;padding-left:20px;color:#374656;font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -1061,7 +1124,7 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
    <div class="xpcard"><div class="xph"><div><div class="xpk">YOUR FOCUS TIME</div><div class="xpnum"><b data-to="126">0</b> <span>hrs Focused</span></div><div class="xps">Keep learning. Keep focusing.</div></div><div class="xptrophy">🏆</div></div>
    <div class="xpt">How the clock works</div><div class="xprow"><span>ChartedArena open and on screen</span><b>Ticking</b></div><div class="xprow"><span>Switch tab or lock your phone</span><b>Paused</b></div><div class="xprow"><span>Daily goal (your call, starts at 1 hr)</span><b>60 min</b></div><div class="xprow"><span>Hit the goal, again and again</span><b>🔥 Streak</b></div><p class="xpnote">Sample numbers for the demo. Your real hours start counting once you log in.</p></div></div>
   <button class="go" style="width:auto" onclick="showAuth()">Lock me in</button></div></section>
-   <section class="fx f2" id="hl"><div class="in"><div class="tx rv"><div class="lab">Practice</div><h2>Make every chapter <span class="hl">pakka</span></h2>
+   <section class="fx f2" id="hl"><div class="in"><div class="tx rv"><div class="lab" data-n="01">Practice</div><h2>Make every chapter <span class="hl">pakka</span></h2>
    <p>Chapter-wise tests for every subject, with an explanation right after each question, so you learn why you were wrong instead of just feeling bad about it. Plus a fresh Daily Case Study that turns dry theory into “wait, that’s literally the shop near my house”.</p>
    <ul class="ticks"><li>Chapter tests, mocks and subject tests, pick your poison</li><li>One fresh case study every single day</li><li>Animated answers for the concepts that never stick</li></ul>
    <button class="go" style="width:auto" onclick="showPreview()">Take a quick look</button></div>
@@ -1070,14 +1133,14 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
     <div class="vo">A. Cash</div><div class="vo ok">B. Capital ✓</div><div class="vo">C. Sales</div>
     <div class="vex">Capital is owed back to the owner, so it is credited and Cash is debited.</div></div>
     <div class="vcard vsm"><div class="vrow"><span class="vpill">TODAY</span><b>Ravi’s Stationery Shop</b></div><div class="vrow2"><span>📝 3 questions</span><span>⏱ Counts as focus time</span></div></div></div></div></section>
-<section class="fx f3"><div class="in rev"><div class="tx rv"><div class="lab">Concept</div><h2>Revise a whole subject <span class="hl">in one go</span></h2>
+<section class="fx f3"><div class="in rev"><div class="tx rv"><div class="lab" data-n="02">Concept</div><h2>Revise a whole subject <span class="hl">in one go</span></h2>
    <p>Flashcards that pop back right before your brain forgets. Save any tricky word with one tap while studying. And keep every formula and calculator trick in one place, not scattered across 14 WhatsApp forwards.</p>
    <ul class="ticks"><li>Flashcards on day 1, 3, 7, 14, 26 and 45 (spaced repetition, not luck)</li><li>Select a word in any question, one tap, it’s in your keyword list</li><li>Formulas, Casio tricks and ABC analysis, all in one tab</li></ul>
    <button class="go" style="width:auto" onclick="showPreview()">Take a quick look</button></div>
    <div class="vz rv"><div class="vcard"><div class="vfc"><i>i</i><div class="fa">Accounting equation</div><div class="fb3">Assets = Liabilities + Capital</div></div>
     <div class="vsch"><span>Day 1</span><span>Day 3</span><span>Day 7</span><span>Day 14</span><span>Day 26</span><span>Day 45</span></div></div>
     <div class="vcard vsm"><div class="vsel">The firm’s <mark>core competence</mark> gave it an edge.</div><div class="vpop"><b>core competence</b><small>A unique strength that gives a firm an edge over rivals.</small><button class="go">Save to my list</button></div></div></div></div></section>
-<section class="fx f4"><div class="in"><div class="tx rv"><div class="lab">PYQs · MTPs · RTPs</div><h2>Past papers, minus the <span class="hl">panic</span></h2>
+<section class="fx f4"><div class="in"><div class="tx rv"><div class="lab" data-n="03">PYQs · MTPs · RTPs</div><h2>Past papers, minus the <span class="hl">panic</span></h2>
    <p>Attempt papers in real exam mode with a timer, spot the chapters examiners keep repeating, and open the official ICAI papers and answers anytime. Pattern pakdo, marks pakdo.</p>
    <ul class="ticks"><li>Timed papers that feel like the real thing</li><li>Chapter-wise weightage, see what keeps repeating</li><li>Official ICAI PDFs, session by session</li></ul>
    <button class="go" style="width:auto" onclick="showPreview()">Take a quick look</button></div>
@@ -1087,7 +1150,7 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
      <div class="wr"><span>Overheads</span><span>5</span><span>2</span><span class="wb"><i style="width:80%"></i><b>7</b></span></div>
      <div class="wr"><span>Cost Sheet</span><span>1</span><span>2</span><span class="wb"><i style="width:40%"></i><b>3</b></span></div></div>
     <div class="vpdf"><span>📄 Jan 2026</span><span>📄 Sep 2025</span><span>📄 May 2025</span></div><small class="vnote">Illustrative preview</small></div></div></div></section>
-<section class="fx f5"><div class="in rev"><div class="tx rv"><div class="lab">Analysis</div><h2>Know where you <span class="hl">actually</span> stand</h2>
+<section class="fx f5"><div class="in rev"><div class="tx rv"><div class="lab" data-n="04">Analysis</div><h2>Know where you <span class="hl">actually</span> stand</h2>
    <p>Tick off chapters and units from the ICAI Study Material as you finish them, and let the SWOT view call out your strong and weak spots. Honest feedback, zero judgement.</p>
    <ul class="ticks"><li>Syllabus tracker with chapters and units</li><li>Subject-wise progress at a glance</li><li>SWOT built from your own results, not vibes</li></ul>
    <button class="go" style="width:auto" onclick="showPreview()">Take a quick look</button></div>
@@ -1095,7 +1158,7 @@ body.indash #dmain.wide{padding-left:max(32px,calc((100% - 1180px)/2));padding-r
     <div class="vpg"><div><span>Corporate &amp; Other Laws</span><b>45%</b></div><i><u style="width:45%"></u></i></div>
     <div class="vpg"><div><span>Taxation</span><b>18%</b></div><i><u style="width:18%"></u></i></div>
     <div class="vsw"><div class="s">Strengths</div><div class="w">Weaknesses</div><div class="o">Opportunities</div><div class="t">Threats</div></div><small class="vnote">Illustrative preview</small></div></div></div></section>
-<section class="fx f6"><div class="in"><div class="tx rv"><div class="lab">Community</div><h2>Ask. Answer. <span class="hl">Learn together.</span></h2>
+<section class="fx f6"><div class="in"><div class="tx rv"><div class="lab" data-n="05">Community</div><h2>Ask. Answer. <span class="hl">Learn together.</span></h2>
    <p>Stuck on a doubt at 1 AM? Post it. Students at your level answer, the best explanation gets upvoted, and any test question can become a thread.</p>
    <ul class="ticks"><li>Reddit-style doubts and discussions</li><li>Only students from your level, no random noise</li><li>Stay anonymous with your own username</li></ul>
    <button class="go" style="width:auto" onclick="showPreview()">Take a quick look</button></div>
@@ -1594,10 +1657,9 @@ const SBMAIN=[["home","Dashboard","🏠"],["practice","Practice","📝"],["conce
 const SIDEKIDS={practice:[["🎯","Objective Test","objtest"],["📝","Chapter-wise Practice","topics"],["📅","Daily Case Studies","cases"]],
  revision:[["🎯","Mocks","mocks"],["🧩","LDR Questions","ldr"],["📚","Subject Tests","subjt"]],
  concept:[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"]],
- papers:[["📝","Attempt","pattempt"],["🔎","Explore","pexplore"],["📊","Weightage","pweight"],["📄","PDF","ppdf"]],
  analysis:[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"],["🅰️","ABC Analysis","abc"]]};
-const SBFIND=[["Dashboard","home"],["Practice","practice"],["Objective Test","objtest"],["Chapter-wise Practice","topics"],["Revision","revision"],["Mocks","mocks"],["Subject Tests","subjt"],["Daily Case Studies","cases"],["Formulas","fm"],["Handwritten Notes","notes"],["LDR Questions","ldr"],["Calci Tricks","calci"],["ABC Analysis","abc"],["Flashcards","flash"],["Keyword List","kw"],["Attempt papers","pattempt"],["Explore papers","pexplore"],["Weightage","pweight"],["PDF papers","ppdf"],["Syllabus Completion","syllabus"],["SWOT Analysis","swot"],["Activity","activity"],["Doubts","doubts"],["Free Resources","res"],["Community","community"],["Updates & reminders","updates"],["Notifications","notif"],["Leaderboard","board"]];
-const sbSec=v=>{const a=GRP[v==="run"&&R?R.back:v]||"home";return SIDEKIDS[a]&&["practice","concept","revision","papers","analysis"].includes(a)?a:null};
+const SBFIND=[["Dashboard","home"],["Practice","practice"],["Objective Test","objtest"],["Chapter-wise Practice","topics"],["Revision","revision"],["Mocks","mocks"],["Subject Tests","subjt"],["Daily Case Studies","cases"],["Formulas","fm"],["Handwritten Notes","notes"],["LDR Questions","ldr"],["Calci Tricks","calci"],["ABC Analysis","abc"],["Flashcards","flash"],["Keyword List","kw"],["PYQs / RTP / MTP","papers"],["Syllabus Completion","syllabus"],["SWOT Analysis","swot"],["Activity","activity"],["Doubts","doubts"],["Free Resources","res"],["Community","community"],["Updates & reminders","updates"],["Notifications","notif"],["Leaderboard","board"]];
+const sbSec=v=>{const a=GRP[v==="run"&&R?R.back:v]||"home";return SIDEKIDS[a]&&["practice","concept","revision","analysis"].includes(a)?a:null};
 function sbClick(k){
   const kids=SIDEKIDS[k];
   if(kids&&!document.body.classList.contains("sbc")){D.sbm=k;renderSide();return}
@@ -1609,7 +1671,8 @@ function sbClickOld(k){
   if(!kids||document.body.classList.contains("sbc")){D.sbm=null;show(kids?kids[0][2]:k);return}
   D.sbm=k;show(kids[0][2]);
 }
-function sbBack(){D.sbm=null;renderSide()}
+function sbBack(){D.sbm=null;D.sbmenu=true;renderSide()}
+function sbBody(act){return isFilt()?filterSide():sbListHTML(act)}
 function sbListHTML(act){
   const sec=document.body.classList.contains("sbc")?null:D.sbm;
   if(sec&&SIDEKIDS[sec]){
@@ -1620,21 +1683,23 @@ function sbListHTML(act){
 }
 function sbFind(q){
   q=(q||"").trim().toLowerCase();const el=$("sbl");if(!el)return;
-  if(!q){el.innerHTML=sbListHTML(activeTab());return}
+  if(!q){el.innerHTML=sbBody(activeTab());return}
   const r=SBFIND.filter(x=>x[0].toLowerCase().includes(q));
   el.innerHTML=r.length?`<div class="sbres">${r.map(x=>`<button class="sbsub" onclick="D.sbm=null;show('${x[1]}')">${x[0]}</button>`).join("")}</div>`:`<div class="sbnone">No match found</div>`;
 }
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){const i=$("sbq");if(i){e.preventDefault();document.body.classList.remove("sbc");i.focus()}}});
 function renderSide(){
   const act=activeTab();if(D.sbm===undefined)D.sbm=sbSec(D.view);
+  const sc0=$("sbl")?$("sbl").scrollTop:0;document.body.classList.toggle("sbw",isFilt());
   try{
     const lg=document.querySelector(".logo img").src;
     $("dtitle").textContent=MOTTO;$("dstreak").querySelector("b").textContent=streakN();$("dbell").classList.toggle("has",unreadN()>0);document.querySelector("#dlogo img").src=lg;
     $("side").innerHTML=`<div class="sbh"><span class="sbb"><img src="${lg}" alt=""><span class="sbn">Charted<b class="gy">Arena</b></span></span><button class="sbt" onclick="toggleSb()" aria-label="Collapse sidebar">‹</button></div>`
      +`<div class="sbs"><label>${svg("search")}<input id="sbq" placeholder="Find…" oninput="sbFind(this.value)" autocomplete="off" aria-label="Find a page"><kbd>Ctrl K</kbd></label></div>`
-     +`<div class="sbl" id="sbl">${sbListHTML(act)}</div>`
+     +`<div class="sbl" id="sbl">${sbBody(act)}</div>`
      +`<div class="sbf">${PROFILE?`<button class="sbu" onclick="toggleProfile(event,1)" aria-label="View profile"><span class="av">${esc(initial())}</span><div class="sbx"><b>@${esc(PROFILE.username||"")}</b><small>${esc(PROFILE.plan||"Basic")} plan</small></div></button>`:`<button class="ni" onclick="showAuth()"><em>Login</em></button>`}</div>`;
   }catch(e){}
+  try{$("sbl").scrollTop=sc0}catch(e){}
   const mact=({activity:"analysis",doubts:"analysis",res:"analysis",updates:"analysis",notif:"analysis",news:"analysis",newupd:"analysis",resp:"analysis",community:"analysis",thread:"analysis" })[act]||act;
   $("tnav").innerHTML=TABS.slice(0,6).map(t=>`<button class="${t[0]===mact?"on":""}" onclick="show('${t[0]}')"><i>${t[2]}</i><span class="lg">${t[1]}</span><span class="sm">${t[3]}</span></button>`).join("");
 }
@@ -1664,14 +1729,14 @@ document.body.appendChild($("pmenu"));
 function toggleNav(f){D.navOpen=typeof f==="boolean"?f:!D.navOpen;side.classList.toggle("open",D.navOpen);scrim.classList.toggle("on",D.navOpen)}
 function show(v,x,nopush){
   pbRun();
-    clearInterval(tick);D.view=v;D.sbm=sbSec(v);if(x)Object.assign(D,x);$("pmenu").hidden=true;$("strk").hidden=true;
+    clearInterval(tick);D.view=v;D.sbm=sbSec(v);D.sbmenu=false;if(x)Object.assign(D,x);$("pmenu").hidden=true;$("strk").hidden=true;
   if(!nopush){try{history.pushState({cg:1,app:1,v:v},"")}catch(e){}}
   if(v!=="run")ls.set("cg-view-"+(USER?USER.id:"preview"),v);
   renderSide();refresh(true);
 }
 function refresh(top){
   timers.forEach(clearTimeout);timers=[];
-  dmain.classList.toggle("wide",D.view==="home"||D.view==="objtest"||D.view==="topics");
+  dmain.classList.toggle("wide",D.view==="home"||D.view==="objtest"||D.view==="topics"||D.view==="papers");
   dmain.innerHTML=(LOCK?pvBanner():"")+V[D.view]();
   if(top)window.scrollTo(0,0);
   if(D.view==="run")afterRun();
@@ -1861,7 +1926,32 @@ function vCases(){
 }
 const hub=(t,l,a)=>`${BK()}<h1 class="dh">${t}</h1><p class="lead">${l}</p><div class="grid">${a.map(x=>tile(x[0],x[1],x[2])).join("")}</div>`;
 const vConcept=()=>hub("Concept","Revise ideas in one go.",[["✍️","Handwritten Notes","notes"],["ƒₓ","Formulas","fm"],["🧮","Calci Tricks","calci"]]);
-const vPapersHub=()=>hub("PYQs / RTP / MTP","Attempt, explore and download papers.",[["📝","Attempt","pattempt"],["🔎","Explore","pexplore"],["📊","Weightage","pweight"],["📄","PDF","ppdf"]]);
+function officialRows(kind,subj){
+  const ext='target="_blank" rel="noopener noreferrer"',rows=(PDATA[D.level][kind]||[]);
+  const U=x=>{const u=Array.isArray(x)?x[0]:x;return u.startsWith("http")?u:CDN+u};
+  return rows.map(r=>{
+    const own=pickP(r[1],subj),all=r[1].All||[];if(!own.length&&!all.length)return"";
+    const a=own.map((x,i)=>`<a class="olink" href="${U(x)}" ${ext}>${own.length>1?"Part "+(i+1):"PDF"} ↗</a>`).join("");
+    const b=all.map(x=>`<a class="olink alt" href="${U(x)}" ${ext} title="${esc(Array.isArray(x)&&x[1]?x[1]:"Combined file")}">${Array.isArray(x)&&x[1]?esc(x[1].replace(/\s*\(.*$/,"").slice(0,22)):"All papers"} ↗</a>`).join("");
+    return `<div class="orow"><span>${esc(r[0])}</span><span class="olinks">${a}${b}</span></div>`;
+  }).join("");
+}
+function vPapersMain(){
+  const types=PT.filter(x=>(D.ptypes||[]).includes(x[0])),s=oSel(),S=subs().filter(sj=>(s[sj]||[]).length);
+  const DESC={pyq:"Past papers with suggested answers",rtp:"Revision Test Papers",mtp:"Mock Test Papers"};
+  let body;
+  if(!types.length||!S.length){
+    body=emptyBox("📜",!types.length&&!S.length?"Choose what to see":!types.length?"Pick a paper type":"Pick a subject",!types.length&&!S.length?"Use the filter: tick PYQs, RTPs or MTPs, then a subject and its chapters.":!types.length?"Tick PYQs, RTPs and/or MTPs in the filter.":"Tick a subject (and chapters) in the filter.");
+  }else{
+    body=S.map(sj=>{
+      const L=chList(sj),sel=s[sj];
+      return `<div class="pcard"><div class="pch"><h2>${esc(sj)}</h2></div>`
+       +types.map(ty=>{const h=officialRows(ty[0],sj);return `<div class="pty"><div class="ptn"><b>${ty[1]}</b><small>${DESC[ty[0]]}</small></div>${h||`<p class="pnone">No direct ICAI file found for this subject yet.</p>`}</div>`}).join("")
+       +`<div class="pty"><div class="ptn"><b>Chapter-wise questions</b><small>${sel.length===L.length?"All chapters":sel.length+" chapter"+(sel.length>1?"s":"")} selected</small></div>${sel.map(k=>`<div class="orow"><span>${esc(L[k])}</span><span class="badge">Soon</span></div>`).join("")}</div></div>`;
+    }).join("")+`<p class="note2">Newest first. Links open the PDF on ICAI’s own server. Older sessions and a few series are not available as direct ICAI files yet, so use the Board of Studies portal for those.</p><a class="olink" href="${BOS_URL}" target="_blank" rel="noopener noreferrer">ICAI Board of Studies portal ↗</a>`;
+  }
+  return `${BK()}<h1 class="dh">PYQs / RTP / MTP</h1><p class="lead">Choose paper type, subject and chapters in the filter.</p>${filterPanel()}${selChips()}${body}`;
+}
 const vAnalysis=()=>hub("Analysis","See how you are doing and where to improve.",[["✅","Syllabus Completion","syllabus"],["📊","SWOT Analysis","swot"],["🅰️","ABC Analysis","abc"],["💬","Community","community"]])
 function openCase(id,old){const c=dl().cases.find(c=>c.id===id);startRun({id:"case:"+id,title:c.title,story:c.story,qs:c.qs,back:"cases",backLabel:"Daily Case Studies",old:!!old})}
 
@@ -2135,25 +2225,34 @@ function sbTree(){
   const f=fSel();
   return `<div class="sbtree">`+f.S.map((x,i)=>`<button class="sbsub sj ${i===f.i?"on":""}" onclick="setSubj(${i})">${esc(x)}<b class="chv">${i===f.i?"⌄":"›"}</b></button>`+(i===f.i?`<div class="sbchs"><button class="sbch ${f.j<0?"on":""}" onclick="setF(${i},-1)">All chapters</button>${f.L.map((c,k)=>`<button class="sbch ${k===f.j?"on":""}" onclick="setF(${i},${k})">${esc(c)}</button>`).join("")}</div>`:"")).join("")+`</div>`;
 }
-function oSel(){D.osel=D.osel||{};return D.osel}
+const FILTV=["objtest","topics","papers"];
+const FTITLE={objtest:"Objective Test",topics:"Chapter-wise Practice",papers:"PYQs / RTP / MTP"};
+const FK=()=>D.view==="papers"?"psel":"osel";
+function oSel(){const k=FK();D[k]=D[k]||{};return D[k]}
 function oCount(){const S=subs(),s=oSel();return S.reduce((n,sj)=>n+(s[sj]||[]).length,0)}
-function oTogSubj(i){const sj=subs()[i],L=chList(sj),s=oSel();s[sj]=(L.length&&(s[sj]||[]).length===L.length)?[]:L.map((_,k)=>k);D.oopen=D.oopen||{};if(s[sj].length)D.oopen[sj]=true;refresh()}
-function oTogCh(i,k){const sj=subs()[i],s=oSel(),a=s[sj]||[];s[sj]=a.includes(k)?a.filter(x=>x!==k):[...a,k].sort((x,y)=>x-y);refresh()}
-function oAll(){const s=oSel(),S=subs(),all=S.every(sj=>chList(sj).length&&(s[sj]||[]).length===chList(sj).length);S.forEach(sj=>{s[sj]=all?[]:chList(sj).map((_,k)=>k)});refresh()}
-function oOpen(i){const sj=subs()[i];D.oopen=D.oopen||{};D.oopen[sj]=!D.oopen[sj];refresh()}
-function oClear(){D.osel={};refresh()}
-function oDrop(i){oSel()[subs()[i]]=[];refresh()}
-function filterPanel(){
+const fRe=()=>{refresh();renderSide()};
+function oTogSubj(i){const sj=subs()[i],L=chList(sj),s=oSel();s[sj]=(L.length&&(s[sj]||[]).length===L.length)?[]:L.map((_,k)=>k);D.oopen=D.oopen||{};if(s[sj].length)D.oopen[sj]=true;fRe()}
+function oTogCh(i,k){const sj=subs()[i],s=oSel(),a=s[sj]||[];s[sj]=a.includes(k)?a.filter(x=>x!==k):[...a,k].sort((x,y)=>x-y);fRe()}
+function oOpen(i){const sj=subs()[i];D.oopen=D.oopen||{};D.oopen[sj]=!D.oopen[sj];fRe()}
+function oClear(){D[FK()]={};fRe()}
+function oDrop(i){oSel()[subs()[i]]=[];fRe()}
+const PT=[["pyq","PYQs"],["rtp","RTPs"],["mtp","MTPs"]];
+function pTog(k){const a=D.ptypes||[];D.ptypes=a.includes(k)?a.filter(x=>x!==k):[...a,k];fRe()}
+function typeBox(){const a=D.ptypes||[];return `<div class="zfcard"><div class="zfh"><b>Paper type</b>${a.length?`<button class="zflink pvkeep" onclick="D.ptypes=[];fRe()">Clear</button>`:""}</div>${PT.map(x=>`<label class="zfck"><input type="checkbox" ${a.includes(x[0])?"checked":""} onchange="pTog('${x[0]}')"><span>${x[1]}</span></label>`).join("")}</div>`}
+function subjBox(){
   const S=subs(),s=oSel(),open=D.oopen||{};
-  const allOn=S.every(sj=>chList(sj).length&&(s[sj]||[]).length===chList(sj).length);
-  return `<div class="zfpn"><div class="zfcard"><div class="zfh"><b>Subjects</b>${oCount()?`<button class="zflink pvkeep" onclick="oClear()">Clear all</button>`:""}</div>
-  <label class="zfck all"><input type="checkbox" ${allOn?"checked":""} onchange="oAll()"><span>Select all</span></label>
+  return `<div class="zfcard"><div class="zfh"><b>Subjects</b>${oCount()?`<button class="zflink pvkeep" onclick="oClear()">Clear</button>`:""}</div>
   ${S.map((sj,i)=>{const L=chList(sj),a=s[sj]||[],full=L.length&&a.length===L.length;
-   return `<div class="zfsj"><div class="zfsr"><label class="zfck"><input type="checkbox" ${full?"checked":""} onchange="oTogSubj(${i})"><span>${esc(sj)}</span></label><button class="zfx pvkeep ${open[sj]?"zon":""}" onclick="oOpen(${i})" aria-label="Show chapters of ${esc(sj)}">${a.length?`<span class="zfn">${a.length}</span>`:""}<span class="zfa">›</span></button></div>${open[sj]?`<div class="zfch">${L.length?L.map((c,k)=>`<label class="zfck sm"><input type="checkbox" ${a.includes(k)?"checked":""} onchange="oTogCh(${i},${k})"><span>${esc(c)}</span></label>`).join(""):`<small>Chapters coming soon</small>`}</div>`:""}</div>`}).join("")}</div></div>`;
+   return `<div class="zfsj"><div class="zfsr"><button class="zfsb pvkeep ${full?"on":a.length?"part":""}" onclick="oTogSubj(${i})"><span>${esc(sj)}</span>${full?`<b class="zfok">✓</b>`:""}</button><button class="zfx pvkeep ${open[sj]?"zon":""}" onclick="oOpen(${i})" aria-label="Show chapters of ${esc(sj)}">${a.length?`<span class="zfn">${a.length}</span>`:""}<span class="zfa">›</span></button></div>${open[sj]?`<div class="zfch">${L.length?L.map((c,k)=>`<label class="zfck sm"><input type="checkbox" ${a.includes(k)?"checked":""} onchange="oTogCh(${i},${k})"><span>${esc(c)}</span></label>`).join(""):`<small>Chapters coming soon</small>`}</div>`:""}</div>`}).join("")}</div>`;
 }
+const filterBoxes=()=>(D.view==="papers"?typeBox():"")+subjBox();
+const filterPanel=()=>`<div class="zfpn inpg">${filterBoxes()}</div>`;
+const isFilt=()=>FILTV.includes(D.view)&&!D.sbmenu&&!document.body.classList.contains("sbc");
+function sbToMenu(){D.sbmenu=true;D.sbm=sbSec(D.view);renderSide()}
+function filterSide(){return `<button class="sbback" onclick="sbToMenu()"><b>‹</b><span>${FTITLE[D.view]}</span></button><div class="zfside"><div class="zfhint">Filter topics</div>${filterBoxes()}</div>`}
 function selChips(){
-  const S=subs(),s=oSel(),c=S.map((sj,i)=>({sj,i,n:(s[sj]||[]).length,all:chList(sj).length})).filter(x=>x.n);
-  return c.length?`<div class="zfchips">${c.map(x=>`<span class="zfchip">${esc(x.sj)} · ${x.n===x.all?"all chapters":x.n+" chapter"+(x.n>1?"s":"")}<button class="pvkeep" onclick="oDrop(${x.i})" aria-label="Remove ${esc(x.sj)}">×</button></span>`).join("")}</div>`:"";
+  const S=subs(),s=oSel(),pt=D.view==="papers"?(D.ptypes||[]).map(k=>`<span class="zfchip">${PT.find(x=>x[0]===k)[1]}<button class="pvkeep" onclick="pTog('${k}')" aria-label="Remove">×</button></span>`).join(""):"",c=S.map((sj,i)=>({sj,i,n:(s[sj]||[]).length,all:chList(sj).length})).filter(x=>x.n);
+  return (c.length||pt)?`<div class="zfchips">${pt}${c.map(x=>`<span class="zfchip">${esc(x.sj)} · ${x.n===x.all?"all chapters":x.n+" chapter"+(x.n>1?"s":"")}<button class="pvkeep" onclick="oDrop(${x.i})" aria-label="Remove ${esc(x.sj)}">×</button></span>`).join("")}</div>`:"";
 }
 function chOk(t){
   const S=subs(),s=oSel();if(!oCount())return S.includes(t.subj);
@@ -2681,7 +2780,7 @@ function doRepost(){
 
 function previewAt(v){showPreview();show(v)}
 
-const V={revision:vRevision,objtest:vObjTest,ldr:vLdr,notes:vNotes,pattempt:vPAttempt,pexplore:vPExplore,pweight:vPWeight,ppdf:vPPdf,mocks:vMocks,subjt:vSubjT,abc:vAbc,community:vCommunity,thread:vThread,updates:vUpdates,news:vNews,newupd:vNewUpd,resp:vResp,notif:vNotif,home:vHome,practice:vPractice,topics:vTopics,cases:vCases,calci:vCalci,syllabus:vSyllabus,concept:vConcept,papers:vPapersHub,analysis:vAnalysis,pyq:()=>{D.pk="pyq";return vPAttempt()},mtp:()=>{D.pk="mtp";return vPAttempt()},rtp:()=>{D.pk="rtp";return vPAttempt()},run:vRun,flash:vFlash,kw:vKw,fm:vFm,doubts:vDoubts,activity:vActivity,swot:vSwot,res:vRes,kotd:()=>vKotd(false),board:vBoard};
+const V={revision:vRevision,objtest:vObjTest,ldr:vLdr,notes:vNotes,pattempt:vPAttempt,pexplore:vPExplore,pweight:vPWeight,ppdf:vPPdf,mocks:vMocks,subjt:vSubjT,abc:vAbc,community:vCommunity,thread:vThread,updates:vUpdates,news:vNews,newupd:vNewUpd,resp:vResp,notif:vNotif,home:vHome,practice:vPractice,topics:vTopics,cases:vCases,calci:vCalci,syllabus:vSyllabus,concept:vConcept,papers:vPapersMain,analysis:vAnalysis,pyq:()=>{D.pk="pyq";return vPAttempt()},mtp:()=>{D.pk="mtp";return vPAttempt()},rtp:()=>{D.pk="rtp";return vPAttempt()},run:vRun,flash:vFlash,kw:vKw,fm:vFm,doubts:vDoubts,activity:vActivity,swot:vSwot,res:vRes,kotd:()=>vKotd(false),board:vBoard};
 
 // ----- database -----
 async function saveAttempt(){
@@ -2884,6 +2983,66 @@ function noteHits(q){
 
 initAuth();
 
+</script>
+<script>
+/* ---- install-as-app sheet (home-screen install + notifications) ---- */
+(function(){
+  let dp=null,reg=null,shown=false;
+  const K="cg-pwa",DAY=864e5;
+  const get=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return {}}};
+  const set=o=>{try{localStorage.setItem(K,JSON.stringify(Object.assign(get(),o)))}catch(e){}};
+  const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+  const ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+  const phone=()=>innerWidth<900&&(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||navigator.maxTouchPoints>1);
+  const canNotify=()=>"Notification" in window&&"serviceWorker" in navigator;
+  const nodes=()=>{let e=document.getElementById("pwa");if(!e){e=document.createElement("div");e.id="pwa";e.setAttribute("role","dialog");e.setAttribute("aria-label","Install ChartedArena");document.body.appendChild(e)}return e};
+  const logo=()=>{try{return document.querySelector(".logo img").src}catch(e){return ""}};
+  function open(html){const e=nodes();e.innerHTML=`<button class="px" aria-label="Close" onclick="pwaClose()">×</button>${html}`;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("show")))}
+  window.pwaClose=function(why){const e=document.getElementById("pwa");if(e)e.classList.remove("show");if(why!=="keep")set({[window.__pwaMode==="notify"?"nd":"d"]:Date.now()})};
+  const head=(t)=>`<div class="ph"><img class="pi" src="${logo()}" alt=""><b class="pt">${t}</b></div>`;
+  function installSheet(){
+    window.__pwaMode="install";
+    const how=ios?`<ol><li>Tap the <b>Share</b> icon at the bottom of Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Open ChartedArena from your home screen.</li></ol>`
+      :`<ol><li>Tap the <b>⋮ menu</b> in your browser.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`;
+    open(head("Install ChartedArena")+`<p>Add it to your home screen. It opens full screen like an app, one tap away, no browser bars.</p>`+(dp?"":how)+`<div class="pb"><button class="no" onclick="pwaClose()">Not now</button>${dp?`<button class="go" onclick="pwaInstall()">Install app</button>`:`<button class="go" onclick="pwaClose()">Got it</button>`}</div>`);
+  }
+  function notifySheet(){
+    window.__pwaMode="notify";
+    open(head("Turn on notifications")+`<p>Allow notifications so ChartedArena can remind you to keep your streak and tell you about new content.</p><div class="pb"><button class="no" onclick="pwaClose()">Later</button><button class="go" onclick="pwaNotify()">Allow</button></div>`);
+  }
+  window.pwaInstall=async function(){
+    if(!dp)return;
+    try{dp.prompt();const r=await dp.userChoice;dp=null;
+      if(r&&r.outcome==="accepted"){set({installed:1});if(canNotify()&&Notification.permission==="default"){setTimeout(notifySheet,700);return}}
+    }catch(e){}
+    pwaClose("keep");
+  };
+  window.pwaNotify=async function(){
+    try{const p=await Notification.requestPermission();set({perm:p});
+      if(p==="granted"){try{reg=reg||await navigator.serviceWorker.ready;await reg.showNotification("You are all set 🎉",{body:"We will remind you to keep your streak going.",icon:"icon-192.png",badge:"icon-192.png"})}catch(e){}}
+    }catch(e){}
+    pwaClose("keep");
+  };
+  function maybe(){
+    if(shown||!phone()||new URLSearchParams(location.search).get("nv"))return;
+    try{if(typeof D!=="undefined"&&D.view==="run")return}catch(e){}
+    const s=get();
+    if(standalone()){
+      if(canNotify()&&Notification.permission==="default"&&!(s.nd&&Date.now()-s.nd<7*DAY)){shown=true;notifySheet()}
+      return;
+    }
+    if(s.installed&&!ios)return;
+    if(s.d&&Date.now()-s.d<3*DAY)return;
+    shown=true;installSheet();
+  }
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
+  addEventListener("appinstalled",()=>{set({installed:1});dp=null});
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(r=>{reg=r}).catch(()=>{})});
+  }
+  addEventListener("load",()=>setTimeout(maybe,6000));
+  window.__pwa={maybe,installSheet,notifySheet};
+})();
 </script>
 </body>
 </html>
